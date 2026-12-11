@@ -169,7 +169,7 @@ struct SearchHeader: View {
                     Text("obiettivi con attacco \(m)")
                 }
             }
-            .font(.system(size: TypeScale.micro, weight: .semibold)).foregroundStyle(Color.quiet)
+            .font(.system(size: TypeScale.small, weight: .semibold)).foregroundStyle(Color.quiet)
             .padding(.horizontal, 12).padding(.top, 9).padding(.bottom, 4)
             ForEach(Array(suggestions.enumerated()), id: \.element.id) { i, p in
                 HoverRow(action: { suggestionsOn = false; focused = false; market.run(p.marketQuery, slug: p.slug) }) {
@@ -248,7 +248,7 @@ struct MarketPicker: View {
                 }
                 ForEach(groups, id: \.0) { title, list in
                     VStack(alignment: .leading, spacing: 2) {
-                        GroupLabel(text: title).padding(.bottom, 6)
+                        GroupLabel(text: title, style: .sidebar).padding(.bottom, 6)
                         // Lazy: up to 400 products, each with a photo to fetch and cut out.
                         LazyVStack(alignment: .leading, spacing: 2) {
                             ForEach(list) { p in PickRow(product: p) }

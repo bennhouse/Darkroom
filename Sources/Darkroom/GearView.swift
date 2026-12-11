@@ -32,7 +32,7 @@ struct GearView: View {
                     ForEach(GearKind.allCases, id: \.self) { kind in
                         let items = model.library.gear.filter { $0.kind == kind }
                         if !items.isEmpty {
-                            GroupLabel(text: kind.title)
+                            GroupLabel(text: kind.title, style: .sidebar)
                                 .padding(.horizontal, 14)
                                 .padding(.top, 18)
                                 .padding(.bottom, 6)
@@ -114,7 +114,7 @@ struct GearDetail: View {
             .frame(width: 340, height: 230)
 
             VStack(alignment: .leading, spacing: 0) {
-                GroupLabel(text: item.kind.singular + (item.isPrimary ? "  ·  principale" : ""))
+                GroupLabel(text: item.kind.singular + (item.isPrimary ? " · principale" : ""), style: .sidebar)
                 Text(sheet?.name ?? item.name)
                     .font(.system(size: 26, weight: .semibold))
                     .foregroundStyle(Color.strong)

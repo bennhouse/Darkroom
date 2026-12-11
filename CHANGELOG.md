@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Titles in the interface's own font and in sentence case: no more small grey spaced capitals. Page blocks have a 14 pt title; side lists keep a small grey group name, as in Finder.
+- First-launch content is an example kit (Nikon Z6 III, Z 24-120mm f/4 S, Z 50mm f/1.8 S) with an archive written for it.
 - Product photos cut out again from scratch: a key on the white background keeps chrome and glass intact, with no light outline around cameras and lenses, and chrome or silver edges no longer bitten into or jagged; Vision stays as a fallback.
 - The shadow under cameras and lenses fades out softly, with no visible edge.
 - Market: a wider search bar with inline completion (Tab or →) and ↑↓ to choose.

@@ -40,19 +40,19 @@ struct ArchiveView: View {
             VStack(alignment: .leading, spacing: 1) {
                 filterRow(.all, "Tutto", "tray.full", model.library.entries.count)
                 filterRow(.pinned, "In evidenza", "pin", model.library.entries.filter(\.pinned).count)
-                GroupLabel(text: "Tipo").padding(.horizontal, 14).padding(.top, 16).padding(.bottom, 4)
+                GroupLabel(text: "Tipo", style: .sidebar).padding(.horizontal, 14).padding(.top, 16).padding(.bottom, 4)
                 ForEach(EntryKind.allCases, id: \.self) { k in
                     filterRow(.kind(k), k.title, k.symbol, model.library.entries.filter { $0.kind == k }.count)
                 }
                 if !model.library.gear.isEmpty {
-                    GroupLabel(text: "Attrezzatura").padding(.horizontal, 14).padding(.top, 16).padding(.bottom, 4)
+                    GroupLabel(text: "Attrezzatura", style: .sidebar).padding(.horizontal, 14).padding(.top, 16).padding(.bottom, 4)
                     ForEach(model.library.gear) { g in
                         filterRow(.gear(g.id), g.name, g.kind == .lens ? "camera.aperture" : "camera", model.entries(for: g.id).count)
                     }
                 }
                 let tags = Array(Set(model.library.entries.flatMap(\.tags))).sorted()
                 if !tags.isEmpty {
-                    GroupLabel(text: "Etichette").padding(.horizontal, 14).padding(.top, 16).padding(.bottom, 8)
+                    GroupLabel(text: "Etichette", style: .sidebar).padding(.horizontal, 14).padding(.top, 16).padding(.bottom, 8)
                     FlowLayout(spacing: 6) {
                         ForEach(tags, id: \.self) { t in
                             Button { filter = filter == .tag(t) ? .all : .tag(t) } label: { Chip(text: "#" + t, active: filter == .tag(t)) }

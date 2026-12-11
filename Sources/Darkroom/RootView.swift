@@ -109,14 +109,20 @@ struct SectionTab: View {
 
 // MARK: Shared pieces
 
-/// Micro label over a group: 10 pt, spaced capitals, `quiet`.
+/// A title, written as given (sentence case), in the interface's own font: no capitals, no letter spacing.
+/// `.section` heads a block of a page; `.sidebar` heads a group in a side list (as in Finder) or sits
+/// small over a large name.
 struct GroupLabel: View {
+    enum Style { case section, sidebar }
     let text: String
+    var style: Style = .section
     var body: some View {
-        Text(text.uppercased())
-            .font(.system(size: TypeScale.micro, weight: .semibold))
-            .tracking(1.2)
-            .foregroundStyle(Color.quiet)
+        switch style {
+        case .section:
+            Text(text).font(.system(size: TypeScale.panel, weight: .semibold)).foregroundStyle(Color.strong)
+        case .sidebar:
+            Text(text).font(.system(size: TypeScale.small, weight: .semibold)).foregroundStyle(Color.quiet)
+        }
     }
 }
 

@@ -33,7 +33,7 @@ struct HomeView: View {
                            center: UnitPoint(x: 0.68, y: 0.5), startRadius: 10, endRadius: 520)
             HStack(alignment: .center, spacing: 40) {
                 VStack(alignment: .leading, spacing: 0) {
-                    GroupLabel(text: "Corpo principale")
+                    GroupLabel(text: "Corpo principale", style: .sidebar)
                     if let body {
                         Text(body.name)
                             .font(.system(size: 44, weight: .semibold))
