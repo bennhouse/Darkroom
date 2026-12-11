@@ -1,0 +1,740 @@
+<!DOCTYPE html><html lang="it"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name='description' content='Opinioni, caratteristiche tecniche e foto scattate con la Sony A7 IV, una fotocamera mirrorless con sensore FF (1.0x) da 33 megapixels, prodotta dal 2021. La gamma di sensibilità, inclusa estensione,,...' ><title>Sony A7 IV : Caratteristiche e Opinioni | JuzaPhoto</title><script type="text/javascript" src="https://dynamic.rcefoto.com/jsapi/rcefoto-v1.js" async></script><script>
+function showFamily(str, str2) {
+    const target = document.getElementById(str2);
+
+    if (!target) return false;
+
+    if (!str) {
+        target.innerHTML = "";
+        return false;
+    }
+
+    fetch("ajax_lifelists.php?l=it&familylist=" + encodeURIComponent(str))
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(response.status);
+            }
+            return response.text();
+        })
+        .then(html => {
+            target.innerHTML = html;
+        })
+        .catch(error => {
+            console.error("AJAX error:", error);
+        });
+
+    return false;
+}
+</script><script>
+function createAutocomplete(inputId, listId, dataArray) {
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+
+    function syncWidth() {
+        list.style.width = input.offsetWidth + "px";
+    }
+
+    syncWidth();
+    window.addEventListener("resize", syncWidth);
+
+    input.addEventListener("input", function () {
+        const value = this.value.toLowerCase().trim();
+        list.innerHTML = "";
+
+        if (!value) {
+            list.style.display = "none";
+            return;
+        }
+
+        const matches = dataArray.filter(item =>
+            item.toLowerCase().includes(value)
+        );
+
+        if (matches.length === 0) {
+            list.style.display = "none";
+            return;
+        }
+
+        matches.forEach(itemText => {
+            const item = document.createElement("div");
+            item.textContent = itemText;
+
+            item.style.padding = "8px";
+            item.style.cursor = "pointer";
+            item.style.color = "#000"; 
+
+            item.addEventListener("mouseover", () => {
+                item.style.background = "#f0f0f0";
+            });
+
+            item.addEventListener("mouseout", () => {
+                item.style.background = "#fff";
+            });
+
+            item.addEventListener("click", () => {
+                input.value = itemText;
+                list.innerHTML = "";
+                list.style.display = "none";
+            });
+
+            list.appendChild(item);
+        });
+
+        list.style.display = "block";
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!e.target.closest("#" + inputId)) {
+            list.innerHTML = "";
+            list.style.display = "none";
+        }
+    });
+}
+</script><script>
+	function change_image_new1() {
+	foto01.style.display='block';
+	foto02.style.display='none';
+	foto03.style.display='none';
+		
+	icona01.style.opacity='0.4';
+	icona02.style.opacity='1.0';
+	icona03.style.opacity='1.0';
+}
+
+function change_image_new2() {
+	foto01.style.display='none';
+	foto02.style.display='block';
+	foto03.style.display='none';
+				
+	icona02.style.opacity='0.4';
+	icona01.style.opacity='1.0';
+	icona03.style.opacity='1.0';
+}
+
+function change_image_new3() {
+	foto01.style.display='none';
+	foto02.style.display='none';
+	foto03.style.display='block';
+				
+	icona03.style.opacity='0.4';
+	icona01.style.opacity='1.0';
+	icona02.style.opacity='1.0';
+}
+</script>
+<script>
+function ajax_brandlist(listboxname, boxname, brandname, lenscam, xlingua, numero_select = 1) {
+    var xmlhttp = new XMLHttpRequest();
+
+    xmlhttp.onreadystatechange = function () {
+        if (xmlhttp.readyState === 4 && xmlhttp.status === 200) {
+            var box = document.getElementById(listboxname);
+            box.innerHTML = xmlhttp.responseText;
+            box.style.display = 'block';
+        }
+    };
+
+    xmlhttp.open(
+        "GET",
+        "ajax_brandlist_new.php"
+        + "?listboxname=" + encodeURIComponent(listboxname)
+        + "&boxname=" + encodeURIComponent(boxname)
+        + "&brand=" + encodeURIComponent(brandname)
+        + "&lenscam=" + encodeURIComponent(lenscam)
+        + "&l=" + encodeURIComponent(xlingua)
+        + "&numero_select=" + encodeURIComponent(numero_select),
+        true
+    );
+    xmlhttp.send();
+}
+</script><script>
+function toggle_arrows_opacity() {
+	var e = document.getElementById('photo_arrow_l');
+	if(e.style.opacity == '0')	e.style.opacity = '1.0';
+	else	e.style.opacity = '0';
+	
+	var g = document.getElementById('photo_arrow_r');
+	if(g.style.opacity == '0')	g.style.opacity = '1.0';
+	else	g.style.opacity = '0';
+	
+	var h = document.getElementById('photo_arrow_down');
+	if(h.style.opacity == '0')	h.style.opacity = '1.0';
+	else	h.style.opacity = '0';
+	
+	var up = document.getElementById('photo_arrow_up');
+	if(up.style.opacity == '0')	up.style.opacity = '1.0';
+	else	up.style.opacity = '0';
+}
+</script><script>
+(function () {
+
+  function insertBBCode(textarea, open, close) {
+    textarea.focus();
+
+    const start = textarea.selectionStart;
+    const end   = textarea.selectionEnd;
+
+    const before = textarea.value.slice(0, start);
+    const selected = textarea.value.slice(start, end);
+    const after = textarea.value.slice(end);
+
+    textarea.value = before + open + selected + close + after;
+
+    const pos = start + open.length + selected.length + close.length;
+    textarea.setSelectionRange(pos, pos);
+  }
+
+  document.addEventListener('click', function (e) {
+    const button = e.target.closest('[data-open]');
+    if (!button) return;
+
+    const toolbar = button.closest('.bbcode-toolbar');
+    if (!toolbar) return;
+
+    const targetId = toolbar.dataset.target;
+    const textarea = document.getElementById(targetId);
+    if (!textarea) return;
+
+    insertBBCode(textarea, button.dataset.open, button.dataset.close || '');
+  });
+
+})();
+</script><script>
+function AddLike(topic, nosi, lingua) {
+
+    var xmlhttp;
+
+    if (window.XMLHttpRequest) {
+        xmlhttp = new XMLHttpRequest();
+    } else {
+        xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+    }
+
+    xmlhttp.onreadystatechange = function () {
+        if (xmlhttp.readyState === 4 && xmlhttp.status === 200) {
+
+            // aggiorna il box "Piace a ..."
+            var box = document.getElementById(topic);
+            if (box) {
+                box.innerHTML = xmlhttp.responseText;
+            }
+        }
+    };
+
+    xmlhttp.open(
+        "GET",
+        "ajax_like.php?t=" + encodeURIComponent(topic) +
+        "&nosi=" + encodeURIComponent(nosi) +
+        "&l=" + encodeURIComponent(lingua),
+        true
+    );
+
+    xmlhttp.send();
+}
+
+
+
+function ajax_segnalibri(topic2,nosi2) {
+	if (window.XMLHttpRequest)  { // code for IE7+, Firefox, Chrome, Opera, Safari
+		xmlhttp=new XMLHttpRequest();
+	}
+	else  { // code for IE6, IE5
+		xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+	}
+	xmlhttp.onreadystatechange=function()  {
+		if (xmlhttp.readyState==4 && xmlhttp.status==200)   {
+			eval("document.getElementById('segn_nomail" + topic2 + "').innerHTML=xmlhttp.responseText;");
+		}
+	}
+	xmlhttp.open("GET","ajax_segnalibri.php?t="+topic2+"&nosi="+nosi2);
+	xmlhttp.send();
+}
+</script><script>
+function ajax_bannerclicks(bannerid) {
+	if (window.XMLHttpRequest)  { // code for IE7+, Firefox, Chrome, Opera, Safari
+		xmlhttp=new XMLHttpRequest();
+	}
+	else  { // code for IE6, IE5
+		xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+	}
+	xmlhttp.open("GET","ajax_counter.php?idbanner="+bannerid);
+	xmlhttp.send();
+}
+</script><script>
+function Set_Cookie( name, value, expires, path, domain, secure )
+{
+// set time, it's in milliseconds
+var today = new Date();
+today.setTime( today.getTime() );
+
+if ( expires )
+{
+expires = expires * 1000 * 60 * 60 * 24;
+}
+var expires_date = new Date( today.getTime() + (expires) );
+
+document.cookie = name + "=" +escape( value ) +
+( ( expires ) ? ";expires=" + expires_date.toGMTString() : "" ) +
+( ( path ) ? ";path=" + path : "" ) +
+( ( domain ) ? ";domain=" + domain : "" ) +
+( ( secure ) ? ";secure" : "" );
+}
+</script>	<script type="text/javascript">
+	function toggle_visibility(id) {
+		var e = document.getElementById(id);
+		if(e.style.display == 'none')	e.style.display = 'block';
+		else	e.style.display = 'none';
+	}
+	</script>
+	
+	<script type="text/javascript">
+	function toggle_visibility_inline(id) {
+		var e = document.getElementById(id);
+		if(e.style.display == 'none')	e.style.display = 'inline-block';
+		else	e.style.display = 'none';
+	}
+	
+	function toggle_visibility_inline2(id) {
+		var e = document.getElementById(id);
+		e.style.display = 'inline-block';
+	}
+	</script>
+	
+	<script type="text/javascript">
+	function toggle_visibility2(id) {
+		var e = document.getElementById(id);
+		e.style.display = 'block';
+	}
+	function toggle_visibility3(id) {
+		var e = document.getElementById(id);
+		if (e) {
+			e.style.display = 'none';
+		}
+	}
+	
+	function hide_visibility(ids) {
+		ids.forEach(function(id) {
+			var e = document.getElementById(id);
+			if (e) {
+				e.style.display = 'none';
+			}
+		});
+	}
+	</script>
+		<div id="fb-root"></div>
+	<script>(function(d, s, id) {
+	  var js, fjs = d.getElementsByTagName(s)[0];
+	  if (d.getElementById(id)) return;
+	  js = d.createElement(s); js.id = id;
+	  js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.5";
+	  fjs.parentNode.insertBefore(js, fjs);
+	}(document, 'script', 'facebook-jssdk'));</script>
+	
+
+
+
+	<script type="text/javascript">
+	(function(d){
+	  var f = d.getElementsByTagName('SCRIPT')[0], p = d.createElement('SCRIPT');
+	  p.type = 'text/javascript';
+	  p.async = true;
+	  p.src = '//assets.pinterest.com/js/pinit.js';
+	  f.parentNode.insertBefore(p, f);
+	}(document));
+	</script><meta property="og:image" content="https://www.juzaphoto.com/shared_files/recensioni/sony_a7iv_1200px.jpg" /><script>window._epn = {campaign:5337997170, smartPopover:false};</script><script src="https://epnt.ebay.com/static/epn-smart-tools.js"></script><link href="/css/juza75.css" rel=stylesheet type="text/css"> 
+</head>
+<body style="margin:1px"><div class="s_box_avvisocookie" >JuzaPhoto utilizza cookies tecnici e cookies di terze parti per ottimizzare la navigazione e per rendere possibile il funzionamento della maggior parte delle pagine; ad 
+	esempio, &egrave; necessario l'utilizzo dei cookie per registarsi e fare il login (<a href="article.php?l=it&article=terms_service_privacy#cookie">maggiori informazioni</a>). 
+	<br><br><b>Proseguendo nella navigazione confermi di aver letto e accettato i <a href="article.php?l=it&article=terms_service_privacy">
+	Termini di utilizzo e Privacy</a> e preso visione delle opzioni per la gestione dei cookie.</b><br><br><div style="text-align:right"><a href="javascript:location.reload(true)" 
+	onclick="Set_Cookie( 'juzaphoto_accept_cookie_privacy', 'ok', '360', '/', '', '' )">
+	<span class="s_btn_blue" style="padding:12px; padding-left:22px; padding-right:22px; font-size:18px; font-weight: normal; border-radius:4px; ">OK, confermo</span>
+	</a></div><br><br>Puoi gestire in qualsiasi momento le tue preferenze cookie dalla pagina <a href="myprofile.php?l=it&pg=cookie">Preferenze Cookie</a>, 
+		raggiugibile da qualsiasi pagina del sito tramite il link a fondo pagina, o direttamente tramite da qui:<br><br>	
+	<table style="width:98%; text-align:center"><tr>
+	<td style="width:33%; padding:4px;"><a href="javascript:location.reload(true)" onclick="Set_Cookie( 'juzaphoto_accept_cookie_privacy', 'ok', '360', '/', '', '' )">
+	<span class="s_btn_blue" style="width:80%; padding:12px; font-size:14px; font-weight: normal; border-radius:4px; ">Accetta Cookie</span></a></td>
+	<td style="width:33%; padding:4px;"><a href="myprofile.php?l=it&pg=cookie" onclick="Set_Cookie( 'juzaphoto_accept_cookie_privacy', 'ok', '360', '/', '', '' )">
+	<span class="s_btn_blue" style="width:80%; padding:12px; font-size:14px; font-weight: normal; border-radius:4px; ">Personalizza</span></a></td>
+	<td style="width:33%; padding:4px;"><a href="javascript:location.reload(true)" onclick="Set_Cookie( 'juzaphoto_accept_cookie_privacy', 'ok', '360', '/', '', '' ); 
+	Set_Cookie( 'juzaphoto_refuse_all_cookies', 'ok', '360', '/', '', '' )" >
+	<span class="s_btn_blue" style="width:80%; padding:12px; font-size:14px; font-weight: normal; border-radius:4px; ">Rifiuta Cookie</span></a></td>
+	</tr></table><br></div> <!--googleoff: index--><div style="margin-left: auto; margin-right: auto; width: 802px; margin-top:8px"><a onclick="ajax_bannerclicks('728');" href="https://www.rcefoto.com/vendi-o-scambia-il-tuo-usato-fotografico/?trade=all" rel="nofollow" target="_blank"><img style="width:800px; height:120px" src="uploads/rce_banner/zbnr_17965429971.jpg" alt="RCE Foto"></a></div><br> <!--googleon: index--><div class="s_main_div_juzaphoto" ><nav><div style="opacity: 0.94; display: grid; grid-template-columns: 13% 20% 19% 19% 14% 15%; gap: 1px; overflow: hidden">
+			
+			<div class="s_mainmenu2026"><a class="s_clickable_linkblock" href="/home.php?l=it"></a>
+			<img src="/shared_files/layout/logo_juzaphoto_menu.png" style="max-width:100%; margin-bottom:10px"  alt="JuzaPhoto"><br>HOME E NEWS</div>
+			
+			<div class="s_mainmenu2026"><a class="s_clickable_linkblock" href="/gallerie.php?l=it"></a>
+			<span style="font-size:26px">Gallerie</span><br><br>3,058,751 FOTO E 16 GALLERIE</div>
+			
+			<div class="s_mainmenu2026">
+			<a class="s_clickable_linkblock" href="/forum.php?l=it"></a><span style="font-size:26px">Forum</span><br><br>FORUM DI DISCUSSIONE</div>
+			
+			<div class="s_mainmenu2026">
+			<a class="s_clickable_linkblock" href="/recensione.php?l=it"></a><span style="font-size:26px">Recensioni</span><br><br>FOTOCAMERE, OBIETTIVI E ACCESSORI</div>
+			
+			<div class="s_mainmenu2026">
+			<a class="s_clickable_linkblock" href="/mercatino.php?l=it"></a><span style="font-size:21px">Mercatino</span><br><br>MERCATINO DELL'USATO</div>
+			
+			<div class="s_mainmenu2026">
+			<a class="s_clickable_linkblock" href="/plaza.php?l=it"></a><span style="font-size:21px">Luoghi e Altro</span><br><br>ARTICOLI, #TAG E ALTRO</div>
+			
+			</div></nav><br><div style="vertical-align:middle; margin-left:10px; margin-right:5px; height:36px; display: inline-grid; grid-template-columns: max-content max-content; gap: 1px; 
+			overflow: hidden; border-radius:10px; margin-bottom:8px;"> 
+			
+			<div class="s_user_bar" style="background-color: #74b5e7; ">
+			<a href="#" style="color:#FFFFFF" onclick="toggle_visibility('loginbox'); return false"><b>Login</b>&nbsp;
+			<img src="/shared_files/layout/logout_icon2026.png" style="width:12px; height:12px; margin-bottom:3px" ></a></div>
+			
+			<div class="s_user_bar" style="background-color:green;">
+			<a href="/join.php?l=it"><b><span style="color:white">Iscriviti a JuzaPhoto!</span></b></a></div>
+			
+			</div><div class="s_main_button_bar" >
+		<a href="javascript:location.reload(true)" onclick="Set_Cookie( 'juzaphoto', 'white', '180', '/', '', '' )">
+		<span style="height: 24px; background-color:#FFFFFF; border-style:solid; border-width:1px; border-color: #CBCBCB; 
+		font-size:18px; color: #000000; padding-top:0px; padding-bottom:2px; padding-left:8px; padding-right:8px"><b>A</b></span></a> 
+		
+		&nbsp;&nbsp;<a href="javascript:location.reload(true)" onclick="Set_Cookie( 'juzaphoto', 'black', '180', '/', '', '' )">
+		<span style="height: 24px; background-color:#000000; border-style:solid; border-width:1px; border-color: #CBCBCB; font-size:18px; color: #FFFFFF; 
+		padding-top:0px; padding-bottom:2px; padding-left:8px; padding-right:8px"><b>A</b></span></a> 
+		
+		&nbsp;&nbsp;<a href="article.php?l=it&amp;article=faq"><span style="height: 24px; background-color:#3754AA; border-style:solid; border-width:1px; 
+		border-color: #8BA2E6; font-size:16px; color: #FFFFFF; padding:2px; padding-left:10px; padding-right:10px"><b>?</b> AIUTO</span></a>
+		
+		&nbsp;&nbsp;<a href="search.php?l=it"><span style="width: 116px; height: 24px; background-color:#5B9B4F; border-style:solid; border-width:1px; 
+		border-color: #B8DEB1; font-size:16px; color: #FFFFFF; padding:2px; padding-left:10px; padding-right:10px">RICERCA</span></a>&nbsp;&nbsp;<div id="facebook" style="display:inline-block; max-width:97px; overflow: hidden">
+			<div class="fb-share-button" data-layout="button_count"></div></div></div><div style="width:98%; margin-left: auto; margin-right: auto; font-size:13px;"><div id="loginbox" class="s_newsbox" style="padding:20px; border-radius:12px; width:580px; min-height:120px; display:none; margin-top:20px"><br>
+		<form name="modulologin" action="join.php?l=it&amp;o=logged" method="post"> Nome Utente <b>o</b> e-mail : 
+		<input type="text" name="form_username" size="50" maxlength="100" >
+		<br><br>Password : <input type="password" name="form_psw" size="60" maxlength="100" ><br><br><input class="s_btn_blue" type="submit" value="Login" ></form>
+		<br><br>Hai dimenticato password o nome utente? <a href="join.php?l=it&amp;o=nuovapsw">Clicca qui per recuperare i dati!</a><br></div><br><h1>Sony A7 IV : Caratteristiche e Opinioni</h1><br><div class="s_breadcumbs" ><ol itemscope itemtype="https://schema.org/BreadcrumbList" style="display:inline-block; margin:0px; padding:0px"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it"><span itemprop="name">Recensioni</span></a><meta itemprop="position" content="1" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;page=indexfotocamere"><span itemprop="name">Fotocamere</span></a><meta itemprop="position" content="2" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;page=fotocamere_sony"><span itemprop="name">Fotocamere Sony</span></a><meta itemprop="position" content="3" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;t=sony_a7iv"><span itemprop="name">Sony A7 IV</span></a><meta itemprop="position" content="4" /></li></ol></div><br><br><table style="width:100%; max-width:1100px; margin-left:auto; margin-right:auto" ><tr><td style="width:85%; vertical-align:top;"><img id="foto01" style="width:100%;  border-radius:10px;" src="shared_files/recensioni/sony_a7iv.jpg" alt="Sony A7 IV"><img id="foto02" style="width:100%; display:none;  border-radius:10px;" src="shared_files/recensioni/sony_a7iv_back.jpg" alt="Sony A7 IV"><img id="foto03" style="width:100%; display:none;  border-radius:10px;" src="shared_files/recensioni/sony_a7iv_top.jpg" alt="Sony A7 IV"></td><td style="padding-left:10px; vertical-align:top; width:15%"><a href="#" onclick="change_image_new1(); return false;"><img id="icona01" 
+			style="width:100%; border-style:solid; border-width:1px; border-color: #CBCBCB; border-radius:5px; opacity: 0.4;  " src="shared_files/recensioni/sony_a7iv_s.jpg" alt="Sony A7 IV"></a><br><br><a href="#" onclick="change_image_new2(); return false;"><img id="icona02" 
+			style="width:100%; border-style:solid; border-width:1px; border-color: #CBCBCB; border-radius:5px;  " src="shared_files/recensioni/sony_a7iv_back_s.jpg" alt="Sony A7 IV"></a><br><br><a href="#" onclick="change_image_new3(); return false;"><img id="icona03" 
+			style="width:100%; border-style:solid; border-width:1px; border-color: #CBCBCB; border-radius:5px;  " src="shared_files/recensioni/sony_a7iv_top_s.jpg" alt="Sony A7 IV"></a><br><br></td></tr></table><br><br><div itemscope itemtype="https://schema.org/Product" ><meta itemprop="brand" content="sony">
+	<meta itemprop="description" content="Opinioni, caratteristiche tecniche e foto scattate con la Sony A7 IV, una fotocamera mirrorless con sensore FF (1.0x) da 33 megapixels, prodotta dal 2021. La gamma di sensibilità, inclusa estensione,,...">
+	<link itemprop="image" href="https://www.juzaphoto.com/shared_files/recensioni/sony_a7iv_1200px.jpg" />La <span itemprop="name">Sony A7 IV</span> &egrave; una fotocamera mirrorless con sensore FF (1.0x) da <b>33 megapixels</b>, prodotta dal 2021. La gamma di sensibilit&agrave;, inclusa estensione, &egrave; <b>50 - 204800 ISO</b> e pu&ograve; scattare a raffica di 10 FPS x 1000 RAW, 1000 JPEG. Il prezzo attuale è <b><a target="_blank" rel="nofollow" href="https://www.amazon.it/Sony-Alpha-Fotocamera-Mirrorless-orientabile/dp/B09JPCB3WR?__mk_it_IT=%C3%85M%C3%85%C5%BD%C3%95%C3%91&keywords=sony%2Ba7%2Biv&qid=1637826700&qsid=258-5114887-2026424&s=electronics&sr=1-1&sres=B09JPCB3WR%2CB07B4L1PQ8%2CB08J2FYYYT%2CB00KLVFV34%2CB07DVVMS8Y%2CB098M236VR%2CB00Q2KEUFI%2CB075MNCH2Y%2CB076TGDHPT%2CB07MWDP1VD%2CB010THXVNQ%2CB07G4RNJ1R%2CB00FWUDEEC%2CB01E7NHNW8%2CB00ZUFRD4Q%2CB00FWUDE9W%2CB075T76CP4%2CB00Q2KEVA2%2CB07X78SMWP%2CB088S2CNFC&srpt=CAMERA_DIGITAL&th=1&linkCode=ll1&tag=juzaphoto-21&linkId=d6414ad5fc78668c702bd855eca38e6e&language=it_IT&ref_=as_li_ss_tl">1989 &euro;</a></b>; <div style="display:inline" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating"><span itemprop="ratingCount">
+		102</span> utenti hanno dato un voto medio di <b><span itemprop="ratingValue">9.3</span></b> su <span itemprop="bestRating">10</span>.</div><br><br><form name="votoarticolo" action="recensione.php?l=it&amp;t=sony_a7iv&amp;o=vota" method="post">Se hai utilizzato questo modello, puoi aggiungere il tuo voto: 
+	<select name="form_voto" style="width: 60px"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+	<option>7</option><option>8</option><option>9</option><option>10</option></select>&nbsp;<input type="submit" class="s_btn_blue" style="padding:3px" 
+	value="Vota"/></form><br></div><br><div class="s_grid_2nd_newmenu" ><div class="s_option_2nd_newmenu" style="" ><a class="s_clickable_linkblock" href="#page_specifications" ></a><span class="s_simil_link">Caratteristiche</span></div><div class="s_option_2nd_newmenu" style="" ><a class="s_clickable_linkblock" href="#page_reviews" ></a><span class="s_simil_link">Recensioni (34)</span></div><div class="s_option_2nd_newmenu" style="" ><a class="s_clickable_linkblock" href="recensione.php?l=it&amp;t=sony_a7iv&amp;o=confronta2" ></a><span class="s_simil_link">Confronta</span></div><div class="s_option_2nd_newmenu" style="" ><a class="s_clickable_linkblock" href="#box_acquista" ></a><span class="s_simil_link">Acquista</span></div><div class="s_option_2nd_newmenu" style="" ><a class="s_clickable_linkblock" href="#fotoesempio" ></a><span class="s_simil_link">Foto</span></div></div><br><br><a id="page_specifications"></a><table style="width: 100%;"><tr><td><table class="s_tabella_caratteristiche"><colgroup><col style="width:30%;"><col></colgroup><tr><td colspan="2" ><br><span style="font-size:16px">Sensore</span></td> </tr>
+		<tr><td><b>Formato</b></td> <td> Fullframe, 36 x 24 mm <span style="font-size:12px; opacity:0.7">(rapporto tra i lati 3:2, fattore di moltiplicazione  1.0x rispetto al sensore FF)</span></td>    </tr><tr><td><b>Risoluzione</b></td> <td> 33 megapixels <span style="font-size:12px; opacity:0.7"> (pixel pitch 5.10 μm)</span></td>    </tr>
+			<tr><td><b>Tipo di sensore</b></td> <td> CMOS BSI<span style="font-size:12px; opacity:0.7"> (sensor readout: 1/15)</span></td>    </tr>
+			<tr><td><b>Sensibilit&agrave; ISO</b></td> <td> 50 - 204800 ISO</td>    </tr>
+			<tr><td><b>Formati file</b></td> <td> JPEG, RAW</td>    </tr><tr><td colspan="2" ><br><span style="font-size:16px">Esposizione</span></td> </tr>
+		<tr><td><b>Tempi di scatto</b></td> <td> 30&quot; - 1/8000</td>   </tr>
+		<tr><td><b>Compensazione</b></td> <td> +/- 5 stop in passi di 1/3 </td>    </tr>
+		<tr><td><b>Modalit&agrave; esposizione</b></td> <td> M, S, A, P</td>   </tr>
+		<tr><td><b>Tipi di esposimetro</b></td> <td> Multi-Area, Semi-Spot, Spot</td>    </tr><tr><td colspan="2" ><br><span style="font-size:16px">Funzionalit&agrave;</span></td> </tr><tr><td><b>Mount</b></td> <td> <a href="lens.php?l=it&amp;camera=sony_a7iv"><b>Sony E</b>
+				(clicca qui per visualizzare tutti gli obiettivi compatibili)</a></td>    </tr>
+		<tr><td><b>Stabilizzazione</b></td> <td> Si</td>    </tr>
+		<tr><td><b>Raffica</b></td> <td> 10 FPS x 1000 RAW, 1000 JPEG (con autofocus)</td>   </tr> 
+		<tr><td><b>Pre-Raffica</b></td> <td> No</td>   </tr><tr><td><b>Live View</b></td> <td> Si</td>    </tr><tr><td><b>Modalit&agrave; video</b></td> <td> 4K (3840x2160p) @ 30 FPS </td>    </tr>
+			<tr><td><b>Wi-Fi</b></td> <td> Si</td>    </tr>
+			<tr><td><b>GPS</b></td> <td> No</td>    </tr><tr><td><b>USB</b></td> <td> USB-C (3.2)</td>    </tr><tr><td><b>Ricarica via USB</b></td> <td> Si</td>    </tr>
+			<tr><td colspan="2" ><br><span style="font-size:16px">Funzionalit&agrave; computazionali</span></td> </tr>
+			<tr><td><b>Lunga Esposizione ND</b></td> <td> No</td>   </tr>
+			<tr><td><b>Pixel Shift</b></td> <td> No</td>   </tr>
+			<tr><td><b>Focus Stacking</b></td> <td> Parziale, richiede computer per unire le foto</td>   </tr>
+			<tr><td><b>Startrail/Composite mode</b></td> <td> No</td>   </tr><tr><td colspan="2" ><br><span style="font-size:16px">Costruzione</span></td> </tr>
+		<tr><td><b>Mirino</b></td> <td> Elettronico, copertura 100%, 0.78x</td>    </tr><tr><td><b>Risoluzione mirino</b></td> <td> 1280 x 960 px</td>    </tr>
+			<tr><td><b>Touchscreen</b></td> <td> Si</td>    </tr>
+			<tr><td><b>LCD</b></td> <td> 3.0&quot;, 1.04 Mdots, 720 x 480 pixels, totalmente snodato</td>    </tr><tr><td><b>Flash incorporato</b></td> <td> No</td>    </tr><tr><td><b>Memoria</b></td> <td> <a href="memorycards.php?l=it&camera=sony_a7iv"><b>SD, SDHC, SDXC (UHS-II)</b></a></td>    </tr>
+			<tr><td><b>Memoria, Slot 2</b></td> <td> <a href="memorycards.php?l=it&camera=sony_a7iv"><b>CFExpress Type A</b></a></td>    </tr>
+			<tr><td><b>Memoria interna</b></td> <td> No</td>    </tr><tr><td><b>Otturatore</b></td> <td> Meccanico ed elettronico</td>    </tr>
+		<tr><td><b>Batteria</b></td> <td> <a href="batteries.php?l=it&camera=sony_a7iv"><b>Sony NP-FZ100, 16.40 Wh</b></a></td>   </tr><tr><td><b>Tropicalizzazione</b></td> <td> Si</td>    </tr><tr><td><b>Peso</b></td> <td> 658 g</td>   </tr><tr><td><b>Dimensioni</b></td> <td> 131 x 96 x 80 mm</td>   </tr><tr><td><b>Produzione</b></td> <td> 2021</td>   </tr><tr><td colspan="2"><br><span id="box_acquista" style="font-size:18px">&nbsp;Acquista</span></td> </tr>
+		<tr><td style="width: 100%; border-bottom-left-radius:12px; border-bottom-right-radius:12px;" colspan="2" ><br><a style="font-size:15px;" target="_blank" rel="nofollow" href="https://www.amazon.it/Sony-Alpha-Fotocamera-Mirrorless-orientabile/dp/B09JPCB3WR?__mk_it_IT=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;keywords=sony%2Ba7%2Biv&amp;qid=1637826700&amp;qsid=258-5114887-2026424&amp;s=electronics&amp;sr=1-1&amp;sres=B09JPCB3WR%2CB07B4L1PQ8%2CB08J2FYYYT%2CB00KLVFV34%2CB07DVVMS8Y%2CB098M236VR%2CB00Q2KEUFI%2CB075MNCH2Y%2CB076TGDHPT%2CB07MWDP1VD%2CB010THXVNQ%2CB07G4RNJ1R%2CB00FWUDEEC%2CB01E7NHNW8%2CB00ZUFRD4Q%2CB00FWUDE9W%2CB075T76CP4%2CB00Q2KEVA2%2CB07X78SMWP%2CB088S2CNFC&amp;srpt=CAMERA_DIGITAL&amp;th=1&amp;linkCode=ll1&amp;tag=juzaphoto-21&amp;linkId=d6414ad5fc78668c702bd855eca38e6e&amp;language=it_IT&amp;ref_=as_li_ss_tl"><b>Sony A7 IV</b>, acquista su Amazon.it (<b>1989 &euro;</b>)  <img alt="Amazon" src="shared_files/layout/logo_amazon.jpg" 
+			style="width:70px; height:22px; vertical-align:middle; border-radius:5px; border-color:#FFFFFF; border-style:solid; border-width:3px"></a><br><br><a target="_blank" rel="nofollow" style="font-size:15px;"
+	href="https://www.ebay.it/sch/i.html?_from=R40&_trksid=p2380057.m570.l1313&_nkw=Sony+A7+IV&_sacat=0">Sony A7 IV, 
+	cerca su Ebay.it <img alt="Ebay" src="shared_files/layout/logo_ebay.jpg" style="width:70px; height:22px; vertical-align:middle; 
+	border-radius:5px; border-color:#FFFFFF; border-style:solid; border-width:3px"></a><br><br>
+
+	<span style="font-size:12px; opacity:0.7"><i>JuzaPhoto contiene link affiliati Amazon ed Ebay e riceve una commissione in caso di acquisto attraverso link affiliati.</i></span><br><br><br><span style="font-size:15px"><b>RCE Foto</b>: usato garantito</span><br><br>
+		<div style="font-size:15px;" data-rcefoto-init="snippet-v1" data-rcefoto-snippet-style="juza1" data-rcefoto-snippet-lang="it"  data-rcefoto-snippet-mobile="false" data-rcefoto-snippet-productname="Sony A7 IV" data-rcefoto-snippet-productcode="juza:sony_a7iv" ><a target="_blank" rel="nofollow" 
+		href="https://www.rcefoto.com/?s=Sony%20A7%20IV&amp;utm_source=juza&amp;utm_medium=jsapi_snippet_static&amp;utm_campaign=recensionejuza">
+		<b>Sony A7 IV</b>, acquista usato garantito su RCE Foto <img alt="RCE Foto" src="shared_files/layout/logo_rce70x22.jpg" 
+		style="width:70px; height:22px; vertical-align:middle; border-radius:5px; border-color:#FFFFFF; border-style:solid; border-width:3px"></a></div><br><span style="font-size:15px"><b>Mercatino JuzaPhoto</b>: compravendite usato tra privati</span>
+			<br><br><a style="font-size:15px" href="#" onclick="toggle_visibility('box_mercatino_juza'); return false">Mostra Annunci &raquo;</a>
+			
+			<div id="box_mercatino_juza" style="display: none"><br><div style="display:inline-table; width:100%;"><div style="overflow: hidden; float:left; margin:10px; height: 150px; width:150px; border-radius:8px; position:relative; 
+				background-image: url('uploads/uploads_mercatino/sell_5408054_small.jpg'); background-size: 100% 100%;">
+				<div class="s_upper_label" style="font-size:11px">di K2.karakorum</div>
+				<a href="topic2.php?l=it&amp;t=5408054" class="s_clickable_linkblock"></a>
+				<div class="s_lower_box_label"><b>1300 &euro; </b></div>
+				</div><div style="overflow: hidden; float:left; margin:10px; height: 150px; width:150px; border-radius:8px; position:relative; 
+				background-image: url('uploads/uploads_mercatino/sell_5401227_small.jpg'); background-size: 100% 100%;">
+				<div class="s_upper_label" style="font-size:11px">di Marmade</div>
+				<a href="topic2.php?l=it&amp;t=5401227" class="s_clickable_linkblock"></a>
+				<div class="s_lower_box_label"><b>1390 &euro; </b></div>
+				</div><div style="overflow: hidden; float:left; margin:10px; height: 150px; width:150px; border-radius:8px; position:relative; 
+				background-image: url('uploads/uploads_mercatino/sell_5387388_small.jpg'); background-size: 100% 100%;">
+				<div class="s_upper_label" style="font-size:11px">di Magomagnani</div>
+				<a href="topic2.php?l=it&amp;t=5387388" class="s_clickable_linkblock"></a>
+				<div class="s_lower_box_label"><b>1350 &euro; </b></div>
+				</div><div style="overflow: hidden; float:left; margin:10px; height: 150px; width:150px; border-radius:8px; position:relative; 
+				background-image: url('uploads/uploads_mercatino/sell_5382150_small.jpg'); background-size: 100% 100%;">
+				<div class="s_upper_label" style="font-size:11px">di Mauriziob59</div>
+				<a href="topic2.php?l=it&amp;t=5382150" class="s_clickable_linkblock"></a>
+				<div class="s_lower_box_label"><b>1450 &euro; </b></div>
+				</div><div style="overflow: hidden; float:left; margin:10px; height: 150px; width:150px; border-radius:8px; position:relative; 
+				background-image: url('uploads/uploads_mercatino/sell_5375154_small.jpg'); background-size: 100% 100%;">
+				<div class="s_upper_label" style="font-size:11px">di Paolo Lorenzon Bariviera</div>
+				<a href="topic2.php?l=it&amp;t=5375154" class="s_clickable_linkblock"></a>
+				<div class="s_lower_box_label"><b>1200 &euro; </b></div>
+				</div><div style="overflow: hidden; float:left; margin:10px; height: 150px; width:150px; border-radius:8px; position:relative; 
+				background-image: url('uploads/uploads_mercatino/sell_5372249_small.jpg'); background-size: 100% 100%;">
+				<div class="s_upper_label" style="font-size:11px">di Lucio Pegoraro</div>
+				<a href="topic2.php?l=it&amp;t=5372249" class="s_clickable_linkblock"></a>
+				<div class="s_lower_box_label"><b>1600 &euro; </b></div>
+				</div></div><br><br>
+			<a style="font-size:16px" href="mercatino.php?f=28&amp;o=cerca2&amp;r=1785" >Mostra tutti gli annunci usato &raquo;</a><br></div><br><br></td></tr></table></td><td style="width:170px; vertical-align:top; text-align:center" ><a onclick="ajax_bannerclicks('160');" rel="nofollow" target="_blank" href="https://www.rcefoto.com/vendi-o-scambia-il-tuo-usato-fotografico/?trade=all"><img style="width:160px; height:600px; margin-bottom:5px" src="uploads/rce_banner/zbnr_17965429972.jpg" alt="RCE Foto"></a><br><br><span class="style_firma" style="opacity:0.6; font-size:11px">Metti la tua pubblicit&agrave; su JuzaPhoto (<a href="article.php?l=it&amp;article=spazio_pubblicitario">info</a>)</span></div></td></tr></table><br><br><a id="page_reviews"></a><h2>Recensioni<a id="opinioni"></a></h2><div id="box_nuovo_argomento" class="s_infobox" style="padding:12px;"><h2>Che cosa ne pensi?</h2><br>
+	<i>Vuoi dire la tua? Per aggiungere la tua opinione <b><a href="join.php?l=it">iscriviti a JuzaPhoto</a></b>, &egrave; semplice e gratuito!<br><br>
+	Non solo: iscrivendoti potrai creare una tua pagina personale, pubblicare foto, ricevere commenti, partecipare alle discussioni e sfruttare tutte le 
+	funzionalit&agrave; di JuzaPhoto. Con oltre <b>
+		264000</b> iscritti, c'&egrave; spazio per tutti, dal principiante al professionista.</i><br><br></div><br><br><a id="73528"><br></a><table style="border-spacing: 0px; width:100%"><tr><td class="s_avatarbox" ><div style="padding:6px; text-align:center; font-size:13px; width:128px; overflow:hidden; white-space: nowrap;" ><a href="me.php?l=it&amp;p=256461">Alpino1912</a></div>
+		<div style="position:relative; padding:0px; height:150px; overflow:hidden"><a href="me.php?l=it&amp;p=256461"><img style="height:150px; width:150px;" src="uploads/uploads_avatar/av_256461_33903.jpg" alt="avatar"></a><img src="shared_files/layout/junior_button_new.gif" class="s_avatar_statusbutton" alt="junior"></div></td><td class="s_newsbox" style="position:relative; vertical-align:top; border-left-style: none; max-width:500px; overflow: hidden; min-height:130px; padding:10px; 
+			 border-top-left-radius:0px; border-bottom-left-radius:0px; word-wrap: break-word;"><span style="font-size:12px; opacity:0.25;">inviato il 16 Aprile 2026 </span><br><br><b>Pro:</b> Sostanza, versatilità, AF, lavorabilità files.<br><br><b>Contro:</b> Mirino non risolutissimo, video 4K con crop<br><br><b>Opinione:</b> La mia prima Sony, che utilizzo da oramai più di due anni. Dopo oltre 25 anni di utilizzo di altro Marchio ho voluto provare a cambiare, dopo averla provata and un Sony Touch and Try. Mi ha convinto per la compattezza e la buona sensazione solidità in mano, per la personalizzazione infinita, per l&#039;ottimo AF ed ovviamente per il parco ottiche sterminato che ha Sony. A mio avviso ha un&#039;ottima risoluzione, di giusto compromesso per non avere file pesantissimi, un AF (io non pratico avifauna) estremamente soddisfacente (rapido e preciso) ed un&#039;ottima lavorabilità dei files anche ad ISO altini. Uniche cose non strepitose, un mirino che poteva essere un pochino più risoluto ed un video 4K senza limitazioni di crop. Ad ogni modo una macchina ancora validissima. Tanta sostanza.</td></tr></table><a id="73397"><br></a><table style="border-spacing: 0px; width:100%"><tr><td class="s_avatarbox" ><div style="padding:6px; text-align:center; font-size:13px; width:128px; overflow:hidden; white-space: nowrap;" ><a href="me.php?l=it&amp;p=262038">Mr. Booster</a></div>
+		<div style="position:relative; padding:0px; height:150px; overflow:hidden"><a href="me.php?l=it&amp;p=262038"><img style="height:150px; width:150px;" src="uploads/uploads_avatar/av_262038_93760.jpg" alt="avatar"></a><img src="shared_files/layout/junior_button_new.gif" class="s_avatar_statusbutton" alt="junior"></div></td><td class="s_newsbox" style="position:relative; vertical-align:top; border-left-style: none; max-width:500px; overflow: hidden; min-height:130px; padding:10px; 
+			 border-top-left-radius:0px; border-bottom-left-radius:0px; word-wrap: break-word;"><span style="font-size:12px; opacity:0.25;">inviato il 8 Marzo 2026 </span><br><br><b>Pro:</b> Nitidezza, gamma dinamica, autofocus, robustezza <br><br><b>Contro:</b> Velocit&agrave; operativa <br><br><b>Opinione:</b> Dopo 4 anni di utilizzo ho detto addio alla mia A7 IV, &egrave; stata la fotocamera pi&ugrave; solida, a livello di prestazioni, che abbia mai posseduto. Ottima la gamma dinamica e la lavorabilit&agrave; dei file, ottimo il compromesso dei 33Mpx che permettono di avere una buona nitidezza e la possibilit&agrave; di croppare abbondantemente quando necessario. L&#39;autofocus non &egrave; al livello delle ultime Sony con chip AI, ma fa comunque il suo dovere in maniera egregia. L&#39;unica nota negativa che non la rende una all around perfetta, &egrave; la scarsa velocit&agrave; di read out del sensore e la velocit&agrave; operativa in generale, che in ambiti quali motorsport o avifauna, fa sentire un p&ograve; strettina la fotocamera nonostante porti a casa gli scatti.</td></tr></table><a id="73134"><br></a><table style="border-spacing: 0px; width:100%"><tr><td class="s_avatarbox" ><div style="padding:6px; text-align:center; font-size:13px; width:128px; overflow:hidden; white-space: nowrap;" ><a href="me.php?l=it&amp;p=31655">Giobanni</a></div>
+		<div style="position:relative; padding:0px; height:150px; overflow:hidden"><a href="me.php?l=it&amp;p=31655"><img style="height:150px; width:150px;" src="uploads/uploads_avatar/av_31655_66289.jpg" alt="avatar"></a><img src="shared_files/layout/senior_button_new.gif" class="s_avatar_statusbutton" alt="senior"></div></td><td class="s_newsbox" style="position:relative; vertical-align:top; border-left-style: none; max-width:500px; overflow: hidden; min-height:130px; padding:10px; 
+			 border-top-left-radius:0px; border-bottom-left-radius:0px; word-wrap: break-word;"><span style="font-size:12px; opacity:0.25;">inviato il 1 Gennaio 2026 </span><br><br><b>Pro:</b> Programmabilit&agrave;, comandi ergonomici, display e mirino migliorati, Bracket focus, Gestione impostazioni di esposizione ecc. ecc.<br><br><b>Contro:</b> Se si ha paura di romperlo, il Display totalmente snodato Il men&ugrave; in italiano con delle abbreviazioni ingannevoli. Non ho ancora trovato l&#39; HDR, a meno che sia compreso nel DRO.<br><br><b>Opinione:</b> Me la sono studiata per una settimana, ho buttato gi&ugrave; uno schema cartaceo per programmarla, (dove ho capito che la traduzione in italiano la doveva fare un tecnico italiano). Poi son partito ad usarla e mi son ritrovato scatti eccellenti dove la PProd. era quasi non necessaria. Rispetto alla M3,dalla quale provengo, c&#39;&eacute; tanta differenza, in meglio, su tutti i fronti. Si merita quindi un prezzo superiore alla M3 e visto che adesso &egrave; deprezzata causa l&#39;uscita della M5, con un po&#39; di rate l&#39;ha potuta acquistare anche un pensionato come me. Ho fatto degli ottimi Focus Stacking dove ne ho riconosciuto la precisione e l&#39;affidabilit&agrave; come pure la metrica del passo dove a f8 fa 1mm ca per scatto cosicch&eacute; puoi calcolare perfettamente quanti scatti impostare per coprire la profondit&agrave; del soggetto. ISO a iosa con un&#39;ottimo Noise reducer che mi ha permesso di non farmi accorgere che scattavo in f4. Mirino ottimo per chi porta gli occhiali come me. Il men&ugrave; &egrave; diviso per sezioni dove rimane abbastanza facile trovare la voce che cercavi. Consuma un po&#39; di pi&ugrave; la batteria ma mi &egrave; bastato abbassare la luce del display per ritrovarmi a consumi accettabili (quando possibile). Insomma, visto i 1650&euro; che l&#39;ho pagata e che RCE me ne ha mandata una quasi nuova (600 scatti, intonsa)sono arci contento.
+Inoltre si pu&ograve; abbassare la tendina al momento dello spegnimento per cambiare l&#39;ottica e proteggere il sensore (33Mp), n&eacute; pochi n&eacute; tanti.</td></tr></table><a id="73075"><br></a><table style="border-spacing: 0px; width:100%"><tr><td class="s_avatarbox" ><div style="padding:6px; text-align:center; font-size:13px; width:128px; overflow:hidden; white-space: nowrap;" ><a href="me.php?l=it&amp;p=107975">Picchiolino</a></div>
+		<div style="position:relative; padding:0px; height:150px; overflow:hidden"><a href="me.php?l=it&amp;p=107975"><img style="height:150px; width:150px;" src="shared_files/layout/avatar_letters/avatar_letter_p.jpg" alt="avatar"></a><img src="shared_files/layout/junior_button_new.gif" class="s_avatar_statusbutton" alt="junior"></div></td><td class="s_newsbox" style="position:relative; vertical-align:top; border-left-style: none; max-width:500px; overflow: hidden; min-height:130px; padding:10px; 
+			 border-top-left-radius:0px; border-bottom-left-radius:0px; word-wrap: break-word;"><span style="font-size:12px; opacity:0.25;">inviato il 16 Dicembre 2025 </span><br><br><b>Pro:</b> File lavorabilissimo, autofocus eccellente, personalizzazione macchina al top<br><br><b>Contro:</b> fattore divertimento, display con poca risoluzione, display articolabile, mirino migliorabile<br><br><b>Opinione:</b> Ho acquistato la Sony A7 IV a novembre 2022, quindi dopo oltre due anni di utilizzo credo sia arrivato il momento di tirare le somme. L&#39;ho utilizzata praticamente in tutti i generi fotografici, ad eccezione dell&#39;avifauna, e anche per i video, soprattutto durante i viaggi e le vacanze.
+
+Parto dai cosiddetti &#8220;difetti&#8221;, se cos&igrave; si possono definire. Provengo da una A7 III, quindi il salto generazionale si &egrave; fatto sentire. Il cambio &egrave; avvenuto principalmente per il mirino elettronico e il display. L&#39;EVF &egrave; migliorato sensibilmente, mentre il display resta uno dei punti deboli: sotto la luce diretta del sole &egrave; poco leggibile e la risoluzione &egrave; piuttosto bassa, soprattutto se confrontata con fotocamere di fascia inferiore come la Fuji X-E4, che offre uno schermo decisamente pi&ugrave; definito. Inoltre, non apprezzo particolarmente il nuovo sistema di articolazione, preferivo quello precedente.
+
+Per quanto riguarda l&#39;autofocus, non ho mai riscontrato problemi: &egrave; veloce, affidabile e molto preciso. Onestamente &egrave; difficile chiedere di pi&ugrave; sotto questo aspetto.
+
+L&#39;unico vero &#8220;neo&#8221;, se vogliamo, &egrave; il fattore divertimento. La A7 IV &egrave; estremamente efficace, quasi chirurgica. Tuttavia, possedendo anche una Fuji, mi sono reso conto che con quest&#39;ultima mi diverto di pi&ugrave;: forse per le simulazioni pellicola, forse per il display migliore che restituisce un&#39;anteprima pi&ugrave; fedele dello scatto. Con la Sony, a volte, la foto sullo schermo sembra fuori fuoco a causa della bassa definizione, mentre una volta al PC risulta perfetta. Detto questo, se cerco una macchina operativa, affidabile e &#8220;calzabile come un guanto&#8221;, Sony resta imbattibile.
+
+Uno degli aspetti che apprezzo maggiormente &egrave; la personalizzazione estrema: tutto &egrave; configurabile, le ghiere sono quattro (che diventano cinque con obiettivi dotati di ghiera dei diaframmi) e questo garantisce una grande rapidit&agrave; operativa. Non sono un professionista, ma un amatore evoluto; quando fotografo eventi lavoro spesso in modo frenetico e passo frequentemente da foto a video. Avere una macchina impostata al millimetro &egrave; una garanzia di velocit&agrave; ed efficienza.
+
+Capitolo video: il 4K 60p con crop pu&ograve; essere visto come un limite, ma nella pratica &egrave; assolutamente gestibile. Dipende tutto dal tipo di utilizzo. In viaggio non ho mai percepito reali limitazioni. Per quanto riguarda log e profili colore, personalmente li trovo superflui se non si hanno esigenze professionali specifiche: complicano solo il flusso di lavoro. Registrando in modalit&agrave; standard si ottiene gi&agrave; una gamma dinamica eccellente.
+
+In conclusione, dopo pi&ugrave; di quattro anni di utilizzo del sistema Sony, non sento alcuna reale necessit&agrave; di cambiare corpo macchina per mancanze o limiti, cosa che invece avevo avvertito con la A7 III. Per me la Sony A7 IV &egrave; ancora ampiamente promossa a pieni voti.
+
+Spero che questa recensione possa essere utile a qualcuno.
+Ciao!</td></tr></table><a id="72916"><br></a><table style="border-spacing: 0px; width:100%"><tr><td class="s_avatarbox" ><div style="padding:6px; text-align:center; font-size:13px; width:128px; overflow:hidden; white-space: nowrap;" ><a href="me.php?l=it&amp;p=29789">Giorgioart</a></div>
+		<div style="position:relative; padding:0px; height:150px; overflow:hidden"><a href="me.php?l=it&amp;p=29789"><img style="height:150px; width:150px;" src="uploads/uploads_avatar/av_29789_23815.jpg" alt="avatar"></a><img src="shared_files/layout/junior_button_new.gif" class="s_avatar_statusbutton" alt="junior"></div></td><td class="s_newsbox" style="position:relative; vertical-align:top; border-left-style: none; max-width:500px; overflow: hidden; min-height:130px; padding:10px; 
+			 border-top-left-radius:0px; border-bottom-left-radius:0px; word-wrap: break-word;"><span style="font-size:12px; opacity:0.25;">inviato il 2 Novembre 2025 </span><br><br><b>Pro:</b> qualit&agrave; d&#39;immagine, tasti personalizzabili, tenuta ISO, ergonomia<br><br><b>Contro:</b> Riconoscimento dei soggetti in avifauna<br><br><b>Opinione:</b> Sono passato a Sony (da Canon) prima di un viaggio fotografico in Andalucia dove ho potuto amare ed odiare questa macchina. La quantit&agrave; di tasti personalizzabili ben identificati sul corpo ed il tasto AF ON posteriore ben posizionato e dimensionato, sono eccezionali, cos&igrave; come la tenuta agli alti ISO mi ha veramente sorpreso, ho portato a casa una foto alla lince fatta con il buio e sotto alla pioggia a 64000 ISO. Nel complesso tutte le foto fatte mi hanno veramente soddisfatto, cos&igrave; come l&#39;utilizzo della macchina. Tasto dolente: il riconoscimento degli animali, soprattutto degli uccelli, mi hanno fatto decidere di tornare a Canon. La foto pi&ugrave; difficile da realizzare &egrave; stata quella di una civetta sopra ad una grossa roccia ovale in mezzo al nulla... non c&#39;era verso di mettere a fuoco la civetta, ho dovuto focheggiare a mano. Idem per una pernice rossa accovacciata in un prato verde super illuminato a pochi metri da me e per dei grifoni che volavano alla mia altezza a qualche decina di metri in mezzo ad un canyon. Se la prossima A7 V risolver&agrave; questi problemi probabilmente torner&ograve; a Sony perch&egrave; credo che come corpo macchina sia superiore a Canon, anche per la lavorabilit&agrave; dei file e la possibilit&agrave; di personalizzare i tasti in maniera intelligente. </td></tr></table><br><div class="s_newsbox" style="font-size:18px; padding:10px; padding-right:30px; min-height: 20px; width:500px; overflow:hidden; border-radius:0px; 
+		border-top-right-radius:25px; border-bottom-right-radius:25px; position:relative;">
+		<span class="s_simil_link" >Sono presenti altre 29 recensioni. Mostra tutte &raquo;</span>
+		<a href="recensione.php?l=it&amp;t=sony_a7iv&amp;o=opinioni" class="s_clickable_linkblock"></a></div><br><br><br><h2>Foto scattate con Sony A7 IV<a id="fotoesempio"></a></h2><div class="s_photogrid"><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4657703"><img src='https://img4.r3-it.storage.cloud.it/uploads/4657703_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Lago delle Malghette</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=78705">Nico5150</a><br><b>64</b> commenti, 
+			12865 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4822327"><img src='https://img4.r3-it.storage.cloud.it/uploads/4822327_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Gufo e fiori primaverili</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=94464">Behzad Nakhaei</a><br><b>74</b> commenti, 
+			8350 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4529100"><img src='https://img4.r3-it.storage.cloud.it/uploads/4529100_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Vespa</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=62552">Alessandro Colle</a><br><b>43</b> commenti, 
+			12032 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4333251"><img src='https://img4.r3-it.storage.cloud.it/uploads/4333251_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Giada</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=51059">Vale75</a><br><b>47</b> commenti, 
+			17853 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5206405"><img src='https://img4.r3-it.storage.cloud.it/uploads/5206405_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Ibis lucido</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=94464">Behzad Nakhaei</a><br><b>71</b> commenti, 
+			4824 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4785500"><img src='https://img4.r3-it.storage.cloud.it/uploads/4785500_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Materno</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=94464">Behzad Nakhaei</a><br><b>54</b> commenti, 
+			6609 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" style="border-color: transparent; background-color: transparent;"><br><br><div style="width:300px; height:250px; border-style: solid; border-width:1px; border-color:#000000; margin-left:auto; margin-right:auto" 
+	data-rcefoto-init="banner-v1" data-rcefoto-banner-productgender="f" data-rcefoto-banner-type="dynamic"
+	data-rcefoto-banner-productname="Sony A7 IV" data-rcefoto-banner-productcode="juza:sony_a7iv" 
+	>RCE</div><br><span class="style_firma" style="font-size:11px">Metti la tua pubblicit&agrave; su JuzaPhoto 
+	(<a href="article.php?l=it&amp;article=spazio_pubblicitario">info</a>)</span></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5382630"><img src='https://www.juzaphoto.com/uploads/uploads/5382630_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Padule dí Fucecchio</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=79464">Mauritac</a><br><b>69</b> commenti, 
+			3066 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5265737"><img src='https://img4.r3-it.storage.cloud.it/uploads/5265737_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Il Re delle Dolomiti</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=78705">Nico5150</a><br><b>51</b> commenti, 
+			3518 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5088733"><img src='https://img4.r3-it.storage.cloud.it/uploads/5088733_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Norvegia</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=112429">c68s</a><br><b>30</b> commenti, 
+			4456 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4447258"><img src='https://img4.r3-it.storage.cloud.it/uploads/4447258_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Solamente uno</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=232105">Marcopiaggi</a><br><b>35</b> commenti, 
+			6026 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4521679"><img src='https://img4.r3-it.storage.cloud.it/uploads/4521679_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Il camino nella taverna..</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=231278">Christian Giammarini</a><br><b>112</b> commenti, 
+			18381 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5054019"><img src='https://img4.r3-it.storage.cloud.it/uploads/5054019_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Reynisfjara beach</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=101793">Conteromanov</a><br><b>35</b> commenti, 
+			3553 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4744726"><img src='https://img4.r3-it.storage.cloud.it/uploads/4744726_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Lupo appenninico trasporta testa di cinghiale predato !</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=187898">Federico Pelliccia</a><br><b>87</b> commenti, 
+			9928 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4371712"><img src='https://img4.r3-it.storage.cloud.it/uploads/4371712_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Surrealismo</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=51059">Vale75</a><br><b>45</b> commenti, 
+			6810 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4331676"><img src='https://img4.r3-it.storage.cloud.it/uploads/4331676_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Falamingo ·</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=100446">Naserml</a><br><b>65</b> commenti, 
+			5940 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5113507"><img src='https://img4.r3-it.storage.cloud.it/uploads/5113507_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Volpe</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=142272">Damiano Gheza</a><br><b>35</b> commenti, 
+			8895 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4742103"><img src='https://img4.r3-it.storage.cloud.it/uploads/4742103_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Nel blu..</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=231278">Christian Giammarini</a><br><b>111</b> commenti, 
+			14466 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5246598"><img src='https://img4.r3-it.storage.cloud.it/uploads/5246598_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Zoe nei tulipani</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=259179">Sorbal_photo</a><br><b>33</b> commenti, 
+			2783 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4889840"><img src='https://img4.r3-it.storage.cloud.it/uploads/4889840_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Bellagio</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=62552">Alessandro Colle</a><br><b>27</b> commenti, 
+			7679 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5156615"><img src='https://img4.r3-it.storage.cloud.it/uploads/5156615_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Echinopsis Atacamensis</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=89713">Francesco Dall&#039;Olmo</a><br><b>24</b> commenti, 
+			2805 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4834849"><img src='https://img4.r3-it.storage.cloud.it/uploads/4834849_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Kigezi</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=21333">Il Vime</a><br><b>33</b> commenti, 
+			5595 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5157332"><img src='https://img4.r3-it.storage.cloud.it/uploads/5157332_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Gullfoss</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=89713">Francesco Dall&#039;Olmo</a><br><b>32</b> commenti, 
+			1932 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4877392"><img src='https://img4.r3-it.storage.cloud.it/uploads/4877392_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Seljalandsfoss (Islanda)</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=51485">Max45</a><br><b>29</b> commenti, 
+			3593 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5244281"><img src='https://img4.r3-it.storage.cloud.it/uploads/5244281_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Camilla</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>47</b> commenti, 
+			3965 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5181984"><img src='https://img4.r3-it.storage.cloud.it/uploads/5181984_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Francesca</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>40</b> commenti, 
+			3900 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4532281"><img src='https://img4.r3-it.storage.cloud.it/uploads/4532281_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">La fiamma bianca..</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=231278">Christian Giammarini</a><br><b>106</b> commenti, 
+			9007 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4652157"><img src='https://img4.r3-it.storage.cloud.it/uploads/4652157_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Stambecco e Gran Paradiso</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=21333">Il Vime</a><br><b>42</b> commenti, 
+			7711 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4528211"><img src='https://img4.r3-it.storage.cloud.it/uploads/4528211_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">La laguna dorata..</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=231278">Christian Giammarini</a><br><b>91</b> commenti, 
+			11108 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4541461"><img src='https://img4.r3-it.storage.cloud.it/uploads/4541461_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Timidi combattimenti</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=24458">Roberto Barbera</a><br><b>52</b> commenti, 
+			6571 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5102190"><img src='https://img4.r3-it.storage.cloud.it/uploads/5102190_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Giorgia</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=61809">Marcopieropan</a><br><b>34</b> commenti, 
+			9124 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4704086"><img src='https://img4.r3-it.storage.cloud.it/uploads/4704086_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Villa miani Roma</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=62552">Alessandro Colle</a><br><b>21</b> commenti, 
+			6432 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4527261"><img src='https://img4.r3-it.storage.cloud.it/uploads/4527261_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">&quot; e tutto il mondo fuori&quot;...</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=17520">Jerry Vacchieri</a><br><b>126</b> commenti, 
+			6930 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4463814"><img src='https://img4.r3-it.storage.cloud.it/uploads/4463814_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Avocetta</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=100446">Naserml</a><br><b>46</b> commenti, 
+			4240 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5328030"><img src='https://img4.r3-it.storage.cloud.it/uploads/5328030_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Clarissa</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=61809">Marcopieropan</a><br><b>36</b> commenti, 
+			4925 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" style="border-color: transparent; background-color: transparent;"><br><br><div style="width:300px; height:250px; border-style: solid; border-width:1px; border-color:#000000; margin-left:auto; margin-right:auto" 
+	data-rcefoto-init="banner-v1" data-rcefoto-banner-productgender="f" data-rcefoto-banner-type="dynamic"
+	data-rcefoto-banner-productname="Sony A7 IV" data-rcefoto-banner-productcode="juza:sony_a7iv" 
+	>RCE</div><br><span class="style_firma" style="font-size:11px">Metti la tua pubblicit&agrave; su JuzaPhoto 
+	(<a href="article.php?l=it&amp;article=spazio_pubblicitario">info</a>)</span></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4453364"><img src='https://img4.r3-it.storage.cloud.it/uploads/4453364_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Martina</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=106558">Sraw</a><br><b>17</b> commenti, 
+			7758 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4649846"><img src='https://img4.r3-it.storage.cloud.it/uploads/4649846_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Civetta nana</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=21333">Il Vime</a><br><b>35</b> commenti, 
+			3988 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4727078"><img src='https://img4.r3-it.storage.cloud.it/uploads/4727078_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Sibylla</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>20</b> commenti, 
+			5810 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div></div><br><br><br><div class="s_nextpagebox"><a href="recensione.php?l=it&o=photos&t=sony_a7iv&show=2" class="s_clickable_linkblock"></a><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/4671931_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/4774686_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/4652181_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/4760299_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/4803409_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/4680862_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/5155803_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/5032086_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/5185032_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/4720190_ms.jpg" alt=""><div style="position:absolute; top:15px; left:40px; color:white; font-size: 70px">Pagina Successiva &raquo;</div></div><br><br><br><br><i><span style="opacity:0.4; font-size:12px">Le foto di esempio vengono selezionate automaticamente tra tutte le foto pubblicate dai membri di JuzaPhoto, in base a obiettivo e fotocamera inseriti nei dati tecnici. Nel caso di evidenti incongruenze (es. foto scattate con obiettivi o fotocamere non ancora in commercio), potete contribuire a migliorare la scheda segnalando all'utente la svista (cliccate sulla foto e quindi sul nome utente, si aprir&agrave; la pagina personale dell'utente da cui potete inviargli un messaggi privato). </span></i><br><br><br><br><div class="s_breadcumbs" ><ol itemscope itemtype="https://schema.org/BreadcrumbList" style="display:inline-block; margin:0px; padding:0px"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it"><span itemprop="name">Recensioni</span></a><meta itemprop="position" content="1" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;page=indexfotocamere"><span itemprop="name">Fotocamere</span></a><meta itemprop="position" content="2" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;page=fotocamere_sony"><span itemprop="name">Fotocamere Sony</span></a><meta itemprop="position" content="3" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;t=sony_a7iv"><span itemprop="name">Sony A7 IV</span></a><meta itemprop="position" content="4" /></li></ol></div><br><br><br></div><a class="s_newsbox" style="margin-top:-12px; min-height:0px; padding:3px; padding-right:10px; border-radius:0px; border-top-left-radius:10px; 
+		float:right; font-size:24px;" href="#top">&nbsp;&Hat;</a></div><br>
+	
+	<div style="text-align:center;"><div class="style_firma" style="display: inline-block; position:relative; top:4px; font-size:12px; font-style:normal"><img src="shared_files/layout/i_info.png" style="width:15px"> <span style="font-size:14px;">JuzaPhoto contiene link affiliati Amazon ed Ebay e riceve una commissione in caso di acquisto attraverso link affiliati.</span><br><br><a onclick="Set_Cookie( 'juzaphotomobile', 'mobile', '30', '/', '', '' );" href="home.php?l=it">Versione per smartphone</a> - 
+	<b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2a405f504b6a405f504b5a42455e4504494547">[email&#160;protected]</a></b> - <a target="_blank" href="article.php?l=it&amp;article=terms_service_privacy">Termini di utilizzo e Privacy</a> - 
+	<a href="myprofile.php?l=it&pg=cookie">Preferenze Cookie</a> - P. IVA 01501900334 - REA 167997- PEC <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9ff5eae5fedfeffafcb1f5eae5feeff7f0ebf0b1fcf0f2">[email&#160;protected]</a><br><br><a href="https://www.juzaphoto.com">www.juzaphoto.com</a> - <a href="https://www.autoelettrica101.it" target="_blank" >www.autoelettrica101.it</a> </div><br><p class="style_firma" style="font-size:12px; letter-spacing: 4px; font-style:normal">Possa la Bellezza Essere Ovunque Attorno a Me</p><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+document.addEventListener('click', function (e) {
+
+    var btn = e.target.closest('.btn-like, .btn-unlike');
+    if (!btn) return;
+
+    e.preventDefault();
+
+    var wrapper = btn.closest('.like-wrapper');
+    if (!wrapper) return;
+
+    var topic  = wrapper.getAttribute('data-topic');
+    var isLike = btn.classList.contains('btn-like');
+    var action = isLike ? 'like' : 'unlike';
+
+    AddLike(topic, action);
+
+    wrapper.querySelector('.btn-like').style.display   = isLike ? 'none' : 'inline';
+    wrapper.querySelector('.btn-unlike').style.display = isLike ? 'inline' : 'none';
+});
+</script></div><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67f88c108f24c63',t:'MTc5Njk0MDE0OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67f88c108f24c63',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

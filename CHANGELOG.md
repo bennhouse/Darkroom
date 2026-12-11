@@ -1,0 +1,17 @@
+# Changelog
+
+## Unreleased
+
+- Product photos cut out again from scratch: a key on the white background keeps chrome and glass intact, with no light outline around cameras and lenses, and chrome or silver edges no longer bitten into or jagged; Vision stays as a fallback.
+- The shadow under cameras and lenses fades out softly, with no visible edge.
+- Market: a wider search bar with inline completion (Tab or →) and ↑↓ to choose.
+- A generic search (such as "tamron") opens a list of products to choose from instead of opening one at random.
+- Filter by body mount (JuzaPhoto data: Sony E, Nikon Z, Canon RF, Fujifilm X); a lens's page shows its mounts.
+- More precise searches on second-hand markets: lens notation made uniform (mm, f/), MPB and RCE shops filtered by brand, listings of other brands' lenses "for Sony" left out.
+- Simpler labels ("Price", "Shops", "Reviews", "Kit"…); the Wishes box is gone (now a star); no copy button in the rows of recipes and procedures.
+- Links open in the browser without holding up the window.
+- Fixed: a damaged library.json is no longer overwritten with the sample data; it is set aside (library.unreadable-<date>.json) and the library is restored from the previous save.
+- Fixed: changes made just before quitting are saved (a synchronous save on quit, saves queued one after another).
+- Market: the product list loads photos only for the visible rows; the image cache is capped in memory; cached thumbnails are no longer decoded at full resolution.
+- Release build with no warnings.
+- Copyright in Info.plist.

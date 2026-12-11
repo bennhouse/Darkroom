@@ -1,0 +1,685 @@
+<!DOCTYPE html><html lang="it"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name='description' content='Opinioni, caratteristiche tecniche e foto scattate con il  Tamron 28-75mm f/2.8 Di III VXD G2, un obiettivo standard per formato FF e APS-C, prodotto dal 2021. La messa a fuoco avviene tramite Linear ...' ><title>Tamron 28-75mm f/2.8 Di III VXD G2 : Caratteristiche e Opinioni | JuzaPhoto</title><script type="text/javascript" src="https://dynamic.rcefoto.com/jsapi/rcefoto-v1.js" async></script><script>
+function showFamily(str, str2) {
+    const target = document.getElementById(str2);
+
+    if (!target) return false;
+
+    if (!str) {
+        target.innerHTML = "";
+        return false;
+    }
+
+    fetch("ajax_lifelists.php?l=it&familylist=" + encodeURIComponent(str))
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(response.status);
+            }
+            return response.text();
+        })
+        .then(html => {
+            target.innerHTML = html;
+        })
+        .catch(error => {
+            console.error("AJAX error:", error);
+        });
+
+    return false;
+}
+</script><script>
+function createAutocomplete(inputId, listId, dataArray) {
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+
+    function syncWidth() {
+        list.style.width = input.offsetWidth + "px";
+    }
+
+    syncWidth();
+    window.addEventListener("resize", syncWidth);
+
+    input.addEventListener("input", function () {
+        const value = this.value.toLowerCase().trim();
+        list.innerHTML = "";
+
+        if (!value) {
+            list.style.display = "none";
+            return;
+        }
+
+        const matches = dataArray.filter(item =>
+            item.toLowerCase().includes(value)
+        );
+
+        if (matches.length === 0) {
+            list.style.display = "none";
+            return;
+        }
+
+        matches.forEach(itemText => {
+            const item = document.createElement("div");
+            item.textContent = itemText;
+
+            item.style.padding = "8px";
+            item.style.cursor = "pointer";
+            item.style.color = "#000"; 
+
+            item.addEventListener("mouseover", () => {
+                item.style.background = "#f0f0f0";
+            });
+
+            item.addEventListener("mouseout", () => {
+                item.style.background = "#fff";
+            });
+
+            item.addEventListener("click", () => {
+                input.value = itemText;
+                list.innerHTML = "";
+                list.style.display = "none";
+            });
+
+            list.appendChild(item);
+        });
+
+        list.style.display = "block";
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!e.target.closest("#" + inputId)) {
+            list.innerHTML = "";
+            list.style.display = "none";
+        }
+    });
+}
+</script><script>
+	function change_image_new1() {
+	foto01.style.display='block';
+	foto02.style.display='none';
+	foto03.style.display='none';
+		
+	icona01.style.opacity='0.4';
+	icona02.style.opacity='1.0';
+	icona03.style.opacity='1.0';
+}
+
+function change_image_new2() {
+	foto01.style.display='none';
+	foto02.style.display='block';
+	foto03.style.display='none';
+				
+	icona02.style.opacity='0.4';
+	icona01.style.opacity='1.0';
+	icona03.style.opacity='1.0';
+}
+
+function change_image_new3() {
+	foto01.style.display='none';
+	foto02.style.display='none';
+	foto03.style.display='block';
+				
+	icona03.style.opacity='0.4';
+	icona01.style.opacity='1.0';
+	icona02.style.opacity='1.0';
+}
+</script>
+<script>
+function ajax_brandlist(listboxname, boxname, brandname, lenscam, xlingua, numero_select = 1) {
+    var xmlhttp = new XMLHttpRequest();
+
+    xmlhttp.onreadystatechange = function () {
+        if (xmlhttp.readyState === 4 && xmlhttp.status === 200) {
+            var box = document.getElementById(listboxname);
+            box.innerHTML = xmlhttp.responseText;
+            box.style.display = 'block';
+        }
+    };
+
+    xmlhttp.open(
+        "GET",
+        "ajax_brandlist_new.php"
+        + "?listboxname=" + encodeURIComponent(listboxname)
+        + "&boxname=" + encodeURIComponent(boxname)
+        + "&brand=" + encodeURIComponent(brandname)
+        + "&lenscam=" + encodeURIComponent(lenscam)
+        + "&l=" + encodeURIComponent(xlingua)
+        + "&numero_select=" + encodeURIComponent(numero_select),
+        true
+    );
+    xmlhttp.send();
+}
+</script><script>
+function toggle_arrows_opacity() {
+	var e = document.getElementById('photo_arrow_l');
+	if(e.style.opacity == '0')	e.style.opacity = '1.0';
+	else	e.style.opacity = '0';
+	
+	var g = document.getElementById('photo_arrow_r');
+	if(g.style.opacity == '0')	g.style.opacity = '1.0';
+	else	g.style.opacity = '0';
+	
+	var h = document.getElementById('photo_arrow_down');
+	if(h.style.opacity == '0')	h.style.opacity = '1.0';
+	else	h.style.opacity = '0';
+	
+	var up = document.getElementById('photo_arrow_up');
+	if(up.style.opacity == '0')	up.style.opacity = '1.0';
+	else	up.style.opacity = '0';
+}
+</script><script>
+(function () {
+
+  function insertBBCode(textarea, open, close) {
+    textarea.focus();
+
+    const start = textarea.selectionStart;
+    const end   = textarea.selectionEnd;
+
+    const before = textarea.value.slice(0, start);
+    const selected = textarea.value.slice(start, end);
+    const after = textarea.value.slice(end);
+
+    textarea.value = before + open + selected + close + after;
+
+    const pos = start + open.length + selected.length + close.length;
+    textarea.setSelectionRange(pos, pos);
+  }
+
+  document.addEventListener('click', function (e) {
+    const button = e.target.closest('[data-open]');
+    if (!button) return;
+
+    const toolbar = button.closest('.bbcode-toolbar');
+    if (!toolbar) return;
+
+    const targetId = toolbar.dataset.target;
+    const textarea = document.getElementById(targetId);
+    if (!textarea) return;
+
+    insertBBCode(textarea, button.dataset.open, button.dataset.close || '');
+  });
+
+})();
+</script><script>
+function AddLike(topic, nosi, lingua) {
+
+    var xmlhttp;
+
+    if (window.XMLHttpRequest) {
+        xmlhttp = new XMLHttpRequest();
+    } else {
+        xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+    }
+
+    xmlhttp.onreadystatechange = function () {
+        if (xmlhttp.readyState === 4 && xmlhttp.status === 200) {
+
+            // aggiorna il box "Piace a ..."
+            var box = document.getElementById(topic);
+            if (box) {
+                box.innerHTML = xmlhttp.responseText;
+            }
+        }
+    };
+
+    xmlhttp.open(
+        "GET",
+        "ajax_like.php?t=" + encodeURIComponent(topic) +
+        "&nosi=" + encodeURIComponent(nosi) +
+        "&l=" + encodeURIComponent(lingua),
+        true
+    );
+
+    xmlhttp.send();
+}
+
+
+
+function ajax_segnalibri(topic2,nosi2) {
+	if (window.XMLHttpRequest)  { // code for IE7+, Firefox, Chrome, Opera, Safari
+		xmlhttp=new XMLHttpRequest();
+	}
+	else  { // code for IE6, IE5
+		xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+	}
+	xmlhttp.onreadystatechange=function()  {
+		if (xmlhttp.readyState==4 && xmlhttp.status==200)   {
+			eval("document.getElementById('segn_nomail" + topic2 + "').innerHTML=xmlhttp.responseText;");
+		}
+	}
+	xmlhttp.open("GET","ajax_segnalibri.php?t="+topic2+"&nosi="+nosi2);
+	xmlhttp.send();
+}
+</script><script>
+function ajax_bannerclicks(bannerid) {
+	if (window.XMLHttpRequest)  { // code for IE7+, Firefox, Chrome, Opera, Safari
+		xmlhttp=new XMLHttpRequest();
+	}
+	else  { // code for IE6, IE5
+		xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+	}
+	xmlhttp.open("GET","ajax_counter.php?idbanner="+bannerid);
+	xmlhttp.send();
+}
+</script><script>
+function Set_Cookie( name, value, expires, path, domain, secure )
+{
+// set time, it's in milliseconds
+var today = new Date();
+today.setTime( today.getTime() );
+
+if ( expires )
+{
+expires = expires * 1000 * 60 * 60 * 24;
+}
+var expires_date = new Date( today.getTime() + (expires) );
+
+document.cookie = name + "=" +escape( value ) +
+( ( expires ) ? ";expires=" + expires_date.toGMTString() : "" ) +
+( ( path ) ? ";path=" + path : "" ) +
+( ( domain ) ? ";domain=" + domain : "" ) +
+( ( secure ) ? ";secure" : "" );
+}
+</script>	<script type="text/javascript">
+	function toggle_visibility(id) {
+		var e = document.getElementById(id);
+		if(e.style.display == 'none')	e.style.display = 'block';
+		else	e.style.display = 'none';
+	}
+	</script>
+	
+	<script type="text/javascript">
+	function toggle_visibility_inline(id) {
+		var e = document.getElementById(id);
+		if(e.style.display == 'none')	e.style.display = 'inline-block';
+		else	e.style.display = 'none';
+	}
+	
+	function toggle_visibility_inline2(id) {
+		var e = document.getElementById(id);
+		e.style.display = 'inline-block';
+	}
+	</script>
+	
+	<script type="text/javascript">
+	function toggle_visibility2(id) {
+		var e = document.getElementById(id);
+		e.style.display = 'block';
+	}
+	function toggle_visibility3(id) {
+		var e = document.getElementById(id);
+		if (e) {
+			e.style.display = 'none';
+		}
+	}
+	
+	function hide_visibility(ids) {
+		ids.forEach(function(id) {
+			var e = document.getElementById(id);
+			if (e) {
+				e.style.display = 'none';
+			}
+		});
+	}
+	</script>
+		<div id="fb-root"></div>
+	<script>(function(d, s, id) {
+	  var js, fjs = d.getElementsByTagName(s)[0];
+	  if (d.getElementById(id)) return;
+	  js = d.createElement(s); js.id = id;
+	  js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.5";
+	  fjs.parentNode.insertBefore(js, fjs);
+	}(document, 'script', 'facebook-jssdk'));</script>
+	
+
+
+
+	<script type="text/javascript">
+	(function(d){
+	  var f = d.getElementsByTagName('SCRIPT')[0], p = d.createElement('SCRIPT');
+	  p.type = 'text/javascript';
+	  p.async = true;
+	  p.src = '//assets.pinterest.com/js/pinit.js';
+	  f.parentNode.insertBefore(p, f);
+	}(document));
+	</script><meta property="og:image" content="https://www.juzaphoto.com/shared_files/recensioni/tamron_28-75iii_f2-8g2_1200px.jpg" /><script>window._epn = {campaign:5337997170, smartPopover:false};</script><script src="https://epnt.ebay.com/static/epn-smart-tools.js"></script><link href="/css/juza75.css" rel=stylesheet type="text/css"> 
+</head>
+<body style="margin:1px"><div class="s_box_avvisocookie" >JuzaPhoto utilizza cookies tecnici e cookies di terze parti per ottimizzare la navigazione e per rendere possibile il funzionamento della maggior parte delle pagine; ad 
+	esempio, &egrave; necessario l'utilizzo dei cookie per registarsi e fare il login (<a href="article.php?l=it&article=terms_service_privacy#cookie">maggiori informazioni</a>). 
+	<br><br><b>Proseguendo nella navigazione confermi di aver letto e accettato i <a href="article.php?l=it&article=terms_service_privacy">
+	Termini di utilizzo e Privacy</a> e preso visione delle opzioni per la gestione dei cookie.</b><br><br><div style="text-align:right"><a href="javascript:location.reload(true)" 
+	onclick="Set_Cookie( 'juzaphoto_accept_cookie_privacy', 'ok', '360', '/', '', '' )">
+	<span class="s_btn_blue" style="padding:12px; padding-left:22px; padding-right:22px; font-size:18px; font-weight: normal; border-radius:4px; ">OK, confermo</span>
+	</a></div><br><br>Puoi gestire in qualsiasi momento le tue preferenze cookie dalla pagina <a href="myprofile.php?l=it&pg=cookie">Preferenze Cookie</a>, 
+		raggiugibile da qualsiasi pagina del sito tramite il link a fondo pagina, o direttamente tramite da qui:<br><br>	
+	<table style="width:98%; text-align:center"><tr>
+	<td style="width:33%; padding:4px;"><a href="javascript:location.reload(true)" onclick="Set_Cookie( 'juzaphoto_accept_cookie_privacy', 'ok', '360', '/', '', '' )">
+	<span class="s_btn_blue" style="width:80%; padding:12px; font-size:14px; font-weight: normal; border-radius:4px; ">Accetta Cookie</span></a></td>
+	<td style="width:33%; padding:4px;"><a href="myprofile.php?l=it&pg=cookie" onclick="Set_Cookie( 'juzaphoto_accept_cookie_privacy', 'ok', '360', '/', '', '' )">
+	<span class="s_btn_blue" style="width:80%; padding:12px; font-size:14px; font-weight: normal; border-radius:4px; ">Personalizza</span></a></td>
+	<td style="width:33%; padding:4px;"><a href="javascript:location.reload(true)" onclick="Set_Cookie( 'juzaphoto_accept_cookie_privacy', 'ok', '360', '/', '', '' ); 
+	Set_Cookie( 'juzaphoto_refuse_all_cookies', 'ok', '360', '/', '', '' )" >
+	<span class="s_btn_blue" style="width:80%; padding:12px; font-size:14px; font-weight: normal; border-radius:4px; ">Rifiuta Cookie</span></a></td>
+	</tr></table><br></div> <!--googleoff: index--><div style="margin-left: auto; margin-right: auto; width: 802px; margin-top:8px"><a onclick="ajax_bannerclicks('728');" href="https://www.rcefoto.com/vendi-o-scambia-il-tuo-usato-fotografico/?trade=all" rel="nofollow" target="_blank"><img style="width:800px; height:120px" src="uploads/rce_banner/zbnr_17965429971.jpg" alt="RCE Foto"></a></div><br> <!--googleon: index--><div class="s_main_div_juzaphoto" ><nav><div style="opacity: 0.94; display: grid; grid-template-columns: 13% 20% 19% 19% 14% 15%; gap: 1px; overflow: hidden">
+			
+			<div class="s_mainmenu2026"><a class="s_clickable_linkblock" href="/home.php?l=it"></a>
+			<img src="/shared_files/layout/logo_juzaphoto_menu.png" style="max-width:100%; margin-bottom:10px"  alt="JuzaPhoto"><br>HOME E NEWS</div>
+			
+			<div class="s_mainmenu2026"><a class="s_clickable_linkblock" href="/gallerie.php?l=it"></a>
+			<span style="font-size:26px">Gallerie</span><br><br>3,058,751 FOTO E 16 GALLERIE</div>
+			
+			<div class="s_mainmenu2026">
+			<a class="s_clickable_linkblock" href="/forum.php?l=it"></a><span style="font-size:26px">Forum</span><br><br>FORUM DI DISCUSSIONE</div>
+			
+			<div class="s_mainmenu2026">
+			<a class="s_clickable_linkblock" href="/recensione.php?l=it"></a><span style="font-size:26px">Recensioni</span><br><br>FOTOCAMERE, OBIETTIVI E ACCESSORI</div>
+			
+			<div class="s_mainmenu2026">
+			<a class="s_clickable_linkblock" href="/mercatino.php?l=it"></a><span style="font-size:21px">Mercatino</span><br><br>MERCATINO DELL'USATO</div>
+			
+			<div class="s_mainmenu2026">
+			<a class="s_clickable_linkblock" href="/plaza.php?l=it"></a><span style="font-size:21px">Luoghi e Altro</span><br><br>ARTICOLI, #TAG E ALTRO</div>
+			
+			</div></nav><br><div style="vertical-align:middle; margin-left:10px; margin-right:5px; height:36px; display: inline-grid; grid-template-columns: max-content max-content; gap: 1px; 
+			overflow: hidden; border-radius:10px; margin-bottom:8px;"> 
+			
+			<div class="s_user_bar" style="background-color: #74b5e7; ">
+			<a href="#" style="color:#FFFFFF" onclick="toggle_visibility('loginbox'); return false"><b>Login</b>&nbsp;
+			<img src="/shared_files/layout/logout_icon2026.png" style="width:12px; height:12px; margin-bottom:3px" ></a></div>
+			
+			<div class="s_user_bar" style="background-color:green;">
+			<a href="/join.php?l=it"><b><span style="color:white">Iscriviti a JuzaPhoto!</span></b></a></div>
+			
+			</div><div class="s_main_button_bar" >
+		<a href="javascript:location.reload(true)" onclick="Set_Cookie( 'juzaphoto', 'white', '180', '/', '', '' )">
+		<span style="height: 24px; background-color:#FFFFFF; border-style:solid; border-width:1px; border-color: #CBCBCB; 
+		font-size:18px; color: #000000; padding-top:0px; padding-bottom:2px; padding-left:8px; padding-right:8px"><b>A</b></span></a> 
+		
+		&nbsp;&nbsp;<a href="javascript:location.reload(true)" onclick="Set_Cookie( 'juzaphoto', 'black', '180', '/', '', '' )">
+		<span style="height: 24px; background-color:#000000; border-style:solid; border-width:1px; border-color: #CBCBCB; font-size:18px; color: #FFFFFF; 
+		padding-top:0px; padding-bottom:2px; padding-left:8px; padding-right:8px"><b>A</b></span></a> 
+		
+		&nbsp;&nbsp;<a href="article.php?l=it&amp;article=faq"><span style="height: 24px; background-color:#3754AA; border-style:solid; border-width:1px; 
+		border-color: #8BA2E6; font-size:16px; color: #FFFFFF; padding:2px; padding-left:10px; padding-right:10px"><b>?</b> AIUTO</span></a>
+		
+		&nbsp;&nbsp;<a href="search.php?l=it"><span style="width: 116px; height: 24px; background-color:#5B9B4F; border-style:solid; border-width:1px; 
+		border-color: #B8DEB1; font-size:16px; color: #FFFFFF; padding:2px; padding-left:10px; padding-right:10px">RICERCA</span></a>&nbsp;&nbsp;<div id="facebook" style="display:inline-block; max-width:97px; overflow: hidden">
+			<div class="fb-share-button" data-layout="button_count"></div></div></div><div style="width:98%; margin-left: auto; margin-right: auto; font-size:13px;"><div id="loginbox" class="s_newsbox" style="padding:20px; border-radius:12px; width:580px; min-height:120px; display:none; margin-top:20px"><br>
+		<form name="modulologin" action="join.php?l=it&amp;o=logged" method="post"> Nome Utente <b>o</b> e-mail : 
+		<input type="text" name="form_username" size="50" maxlength="100" >
+		<br><br>Password : <input type="password" name="form_psw" size="60" maxlength="100" ><br><br><input class="s_btn_blue" type="submit" value="Login" ></form>
+		<br><br>Hai dimenticato password o nome utente? <a href="join.php?l=it&amp;o=nuovapsw">Clicca qui per recuperare i dati!</a><br></div><br><h1>Tamron 28-75mm f/2.8 Di III VXD G2 : Caratteristiche e Opinioni</h1><br><div class="s_breadcumbs" ><ol itemscope itemtype="https://schema.org/BreadcrumbList" style="display:inline-block; margin:0px; padding:0px"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it"><span itemprop="name">Recensioni</span></a><meta itemprop="position" content="1" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;page=indexobiettivi"><span itemprop="name">Obiettivi</span></a><meta itemprop="position" content="2" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;page=obiettivi_tamron"><span itemprop="name">Obiettivi Tamron</span></a><meta itemprop="position" content="3" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;t=tamron_28-75iii_f2-8g2"><span itemprop="name">Tamron 28-75mm f/2.8 Di III VXD G2</span></a><meta itemprop="position" content="4" /></li></ol></div><br><br><table style="width:100%; max-width:1100px; margin-left:auto; margin-right:auto" ><tr><td style="width:85%; vertical-align:top;"><img id="foto01" style="width:100%;  border-radius:10px;" src="shared_files/recensioni/tamron_28-75iii_f2-8g2.jpg" alt="Tamron 28-75mm f/2.8 Di III VXD G2"><img id="foto02" style="width:100%; display:none;  border-radius:10px;" src="shared_files/recensioni/tamron_28-75iii_f2-8g2_02.jpg" alt="Tamron 28-75mm f/2.8 Di III VXD G2"><img id="foto03" style="width:100%; display:none;  border-radius:10px;" src="shared_files/recensioni/tamron_28-75iii_f2-8g2_03.jpg" alt="Tamron 28-75mm f/2.8 Di III VXD G2"></td><td style="padding-left:10px; vertical-align:top; width:15%"><a href="#" onclick="change_image_new1(); return false;"><img id="icona01" 
+			style="width:100%; border-style:solid; border-width:1px; border-color: #CBCBCB; border-radius:5px; opacity: 0.4;  " src="shared_files/recensioni/tamron_28-75iii_f2-8g2_s.jpg" alt="Tamron 28-75mm f/2.8 Di III VXD G2"></a><br><br><a href="#" onclick="change_image_new2(); return false;"><img id="icona02" 
+			style="width:100%; border-style:solid; border-width:1px; border-color: #CBCBCB; border-radius:5px;  " src="shared_files/recensioni/tamron_28-75iii_f2-8g2_02_s.jpg" alt="Tamron 28-75mm f/2.8 Di III VXD G2"></a><br><br><a href="#" onclick="change_image_new3(); return false;"><img id="icona03" 
+			style="width:100%; border-style:solid; border-width:1px; border-color: #CBCBCB; border-radius:5px;  " src="shared_files/recensioni/tamron_28-75iii_f2-8g2_03_s.jpg" alt="Tamron 28-75mm f/2.8 Di III VXD G2"></a><br><br></td></tr></table><br><br><div itemscope itemtype="https://schema.org/Product" ><meta itemprop="brand" content="tamron">
+	<meta itemprop="description" content="Opinioni, caratteristiche tecniche e foto scattate con il  Tamron 28-75mm f/2.8 Di III VXD G2, un obiettivo standard per formato FF e APS-C, prodotto dal 2021. La messa a fuoco avviene tramite Linear ...">
+	<link itemprop="image" href="https://www.juzaphoto.com/shared_files/recensioni/tamron_28-75iii_f2-8g2_1200px.jpg" />Il <span itemprop="name"> Tamron 28-75mm f/2.8 Di III VXD G2</span> &egrave; un obiettivo standard per formato FF e APS-C, prodotto dal 2021. La messa a fuoco avviene tramite <b>Linear Motor</b>, non &egrave; presente stabilizzazione d'immagine. Il prezzo attuale è <b>684 &euro;</b>; <div style="display:inline" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating"><span itemprop="ratingCount">
+		46</span> utenti hanno dato un voto medio di <b><span itemprop="ratingValue">9.6</span></b> su <span itemprop="bestRating">10</span>.</div><br><br><form name="votoarticolo" action="recensione.php?l=it&amp;t=tamron_28-75iii_f2-8g2&amp;o=vota" method="post">Se hai utilizzato questo modello, puoi aggiungere il tuo voto: 
+	<select name="form_voto" style="width: 60px"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+	<option>7</option><option>8</option><option>9</option><option>10</option></select>&nbsp;<input type="submit" class="s_btn_blue" style="padding:3px" 
+	value="Vota"/></form><br></div><br><div class="s_newsbox" style="min-height:20px; font-size:12px"><b>COMPATIBILIT&Agrave;</b><br><br>
+		<i>Questo obiettivo &egrave; disponibile con i seguenti attacchi:</i><br><br><b>Nikon Z</b>: l'obiettivo è compatibile con le  mirrorless 
+				fullframe e APS-C Nikon Z. Il prezzo attuale del Tamron 28-75mm f/2.8 Di III VXD G2 per Nikon Z è 
+					<b><a target="_blank" rel="nofollow" href="https://www.amazon.it/TAMRON-28-75-fotocamera-mirrorless-Z-mount/dp/B0CZXP5R2Y?__mk_it_IT=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=NPK58F36JA5T&dib=eyJ2IjoiMSJ9.wNk-hxceFJpkbhKcwRJIvZnhg80cAnRNWqa8Lb4iKldcryi7RdxrwRnsmIqSypoE-FzQ1bl54-MXP0XGY4SwNCjeqbtSK1_Ez4kkINS4IwCWaWn_ncNWOj4sPX0en9SuUun_XC-YyAyzjsv74JtX6DNCxcRJQ_sqP_N_iWgaY0H7as2hamv9JPMgsZl7_uSRvATsU0YMeHeuLFfwbD0UgGmT_8DKfTBCPZ6Fr8s9QWy1o9JzqQiMwS8LU38KWZ-UvgSBHii8u1KB8zp0nqN16xOJd4o8b_h9ZENXai_lcKo.GZln5O7HzhzR9xf8EU4zsPxG5zMoIhIwVwSC8nE9okU&dib_tag=se&keywords=Tamron+28-75mm+f%2F2.8+nikon+z&qid=1727256094&sprefix=tamron+28-75mm+f%2F2.8+nikon+z%2Caps%2C168&sr=8-2&ufe=app_do%3Aamzn1.fos.9d4f9b77-768c-4a4e-94ad-33674c20ab35&linkCode=ll1&tag=juzaphoto-21&linkId=617eb671b6a6f37847bfdf6b773386cd&language=it_IT&ref_=as_li_ss_tl">684 &euro;</a></b><br><br><b>Sony E</b>: l'obiettivo è compatibile con le  mirrorless 
+				fullframe e APS-C Sony E. Il prezzo attuale del Tamron 28-75mm f/2.8 Di III VXD G2 per Sony E è 
+					<b><a target="_blank" rel="nofollow" href="https://www.amazon.it/Tamron-28-75-obiettivo-Sony-Mount/dp/B09HL44W23?__mk_it_IT=%C3%85M%C3%85%C5%BD%C3%95%C3%91&dchild=1&keywords=Tamron+28-75mm+f%2F2.8+Di+III+VXD+G2&qid=1635626195&qsid=258-5114887-2026424&sr=8-1&sres=B09HL44W23%2CB07CSLM1X8%2CB07CSXTGJJ%2CB086QC7XRP%2CB07TV6NJC8%2CB0933FL58T%2CB07TF7G89F&srpt=CAMERA_LENSES&linkCode=ll1&tag=juzaphoto-21&linkId=75642e7dc52ab4eef0145139eb5834c3&language=it_IT&ref_=as_li_ss_tl">684 &euro;</a></b><br><br></div><br><br><div class="s_grid_2nd_newmenu" ><div class="s_option_2nd_newmenu" style="" ><a class="s_clickable_linkblock" href="#page_specifications" ></a><span class="s_simil_link">Caratteristiche</span></div><div class="s_option_2nd_newmenu" style="" ><a class="s_clickable_linkblock" href="#page_reviews" ></a><span class="s_simil_link">Recensioni (16)</span></div><div class="s_option_2nd_newmenu" style="" ><a class="s_clickable_linkblock" href="recensione.php?l=it&amp;t=tamron_28-75iii_f2-8g2&amp;o=confronta2" ></a><span class="s_simil_link">Confronta</span></div><div class="s_option_2nd_newmenu" style="" ><a class="s_clickable_linkblock" href="#box_acquista" ></a><span class="s_simil_link">Acquista</span></div><div class="s_option_2nd_newmenu" style="" ><a class="s_clickable_linkblock" href="#fotoesempio" ></a><span class="s_simil_link">Foto</span></div></div><br><br><a id="page_specifications"></a><table style="width: 100%;"><tr><td><table class="s_tabella_caratteristiche"><colgroup><col style="width:30%;"><col></colgroup><tr><td colspan="2"><br><span style="font-size:16px">Caratteristiche Ottiche</span></td> </tr><tr><td><b>Focale</b></td> <td>28-75 mm</td>    </tr>
+			<tr><td><b>Angolo di campo</b></td> <td> 75.3 - 32.1&deg;</td>    </tr>
+			<tr><td><b>Formato</b></td> <td>FF, APS-C</td>    </tr>
+			<tr><td><b>Diaframma Max.</b></td> <td>2.8</td>    </tr>
+			<tr><td><b>Lamelle diaframma</b></td> <td>9</td>   </tr><tr><td><b>Lenti/Gruppi</b></td> <td>17 elementi in 15 gruppi</td>   </tr><tr><td><b>Min. distanza fuoco</b></td> <td>0.18 metri</td>    </tr>
+			<tr><td><b>Rapporto riproduzione</b></td> <td>0.37x</td>   </tr>
+			<tr><td colspan="2"><br><span style="font-size:16px">Funzionalit&agrave;</span></td> </tr>
+			<tr><td><b>Tipo di zoom</b></td> <td> Ghiera, esterno</td>    </tr>
+			<tr><td><b>Autofocus</b></td> <td> Linear Motor</td>   </tr>
+			<tr><td><b>Messa a fuoco interna</b></td> <td> Si</td>    </tr>
+			<tr><td><b>Stabilizzazione</b></td> <td> No</td>    </tr><tr><td colspan="2"><br><span style="font-size:16px">Costruzione e note</span></td> </tr><tr><td><b>Anello treppiede</b></td> <td> No</td>    </tr>
+			<tr><td><b>Moltiplicatori</b></td> <td> Non compatibile</td>    </tr>
+			<tr><td><b>Diametro filtri</b></td> <td>67</td>    </tr>
+			<tr><td><b>Paraluce</b></td> <td> In dotazione</td>    </tr><tr><td><b>Tropicalizzazione</b></td> <td> Si</td>    </tr><tr><td><b>Peso</b></td> <td> 540 g</td>   </tr><tr><td><b>Dimensioni</b></td> <td> 76 x 117 mm</td>   </tr><tr><td><b>Produzione</b></td> <td> 2021</td>   </tr><tr><td colspan="2"><br><span id="box_acquista" style="font-size:18px">&nbsp;Acquista</span></td> </tr>
+		<tr><td style="width: 100%; border-bottom-left-radius:12px; border-bottom-right-radius:12px;" colspan="2" ><br><a style="font-size:15px;" target="_blank" rel="nofollow" href="https://www.amazon.it/TAMRON-28-75-fotocamera-mirrorless-Z-mount/dp/B0CZXP5R2Y?__mk_it_IT=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=NPK58F36JA5T&amp;dib=eyJ2IjoiMSJ9.wNk-hxceFJpkbhKcwRJIvZnhg80cAnRNWqa8Lb4iKldcryi7RdxrwRnsmIqSypoE-FzQ1bl54-MXP0XGY4SwNCjeqbtSK1_Ez4kkINS4IwCWaWn_ncNWOj4sPX0en9SuUun_XC-YyAyzjsv74JtX6DNCxcRJQ_sqP_N_iWgaY0H7as2hamv9JPMgsZl7_uSRvATsU0YMeHeuLFfwbD0UgGmT_8DKfTBCPZ6Fr8s9QWy1o9JzqQiMwS8LU38KWZ-UvgSBHii8u1KB8zp0nqN16xOJd4o8b_h9ZENXai_lcKo.GZln5O7HzhzR9xf8EU4zsPxG5zMoIhIwVwSC8nE9okU&amp;dib_tag=se&amp;keywords=Tamron+28-75mm+f%2F2.8+nikon+z&amp;qid=1727256094&amp;sprefix=tamron+28-75mm+f%2F2.8+nikon+z%2Caps%2C168&amp;sr=8-2&amp;ufe=app_do%3Aamzn1.fos.9d4f9b77-768c-4a4e-94ad-33674c20ab35&amp;linkCode=ll1&amp;tag=juzaphoto-21&amp;linkId=617eb671b6a6f37847bfdf6b773386cd&amp;language=it_IT&amp;ref_=as_li_ss_tl">Tamron 28-75mm f/2.8 Di III VXD G2 per <b>Nikon Z</b>, acquista su Amazon.it (<b>684 
+						&euro;</b>) <img alt="Amazon" src="shared_files/layout/logo_amazon.jpg" 
+			style="width:70px; height:22px; vertical-align:middle; border-radius:5px; border-color:#FFFFFF; border-style:solid; border-width:3px"></a><br><br><a style="font-size:15px;" target="_blank" rel="nofollow" href="https://www.amazon.it/Tamron-28-75-obiettivo-Sony-Mount/dp/B09HL44W23?__mk_it_IT=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;dchild=1&amp;keywords=Tamron+28-75mm+f%2F2.8+Di+III+VXD+G2&amp;qid=1635626195&amp;qsid=258-5114887-2026424&amp;sr=8-1&amp;sres=B09HL44W23%2CB07CSLM1X8%2CB07CSXTGJJ%2CB086QC7XRP%2CB07TV6NJC8%2CB0933FL58T%2CB07TF7G89F&amp;srpt=CAMERA_LENSES&amp;linkCode=ll1&amp;tag=juzaphoto-21&amp;linkId=75642e7dc52ab4eef0145139eb5834c3&amp;language=it_IT&amp;ref_=as_li_ss_tl">Tamron 28-75mm f/2.8 Di III VXD G2 per <b>Sony E</b>, acquista su Amazon.it (<b>684 
+						&euro;</b>) <img alt="Amazon" src="shared_files/layout/logo_amazon.jpg" 
+			style="width:70px; height:22px; vertical-align:middle; border-radius:5px; border-color:#FFFFFF; border-style:solid; border-width:3px"></a><br><br><br><a target="_blank" rel="nofollow" style="font-size:15px;"
+	href="https://www.ebay.it/sch/i.html?_from=R40&_trksid=p2380057.m570.l1313&_nkw=Tamron+28-75mm+f/2.8+Di+III+VXD+G2&_sacat=0">Tamron 28-75mm f/2.8 Di III VXD G2, 
+	cerca su Ebay.it <img alt="Ebay" src="shared_files/layout/logo_ebay.jpg" style="width:70px; height:22px; vertical-align:middle; 
+	border-radius:5px; border-color:#FFFFFF; border-style:solid; border-width:3px"></a><br><br>
+
+	<span style="font-size:12px; opacity:0.7"><i>JuzaPhoto contiene link affiliati Amazon ed Ebay e riceve una commissione in caso di acquisto attraverso link affiliati.</i></span><br><br><br><span style="font-size:15px"><b>RCE Foto</b>: usato garantito</span><br><br>
+		<div style="font-size:15px;" data-rcefoto-init="snippet-v1" data-rcefoto-snippet-style="juza1" data-rcefoto-snippet-lang="it"  data-rcefoto-snippet-mobile="false" data-rcefoto-snippet-productname="Tamron 28-75mm f/2.8 Di III VXD G2" data-rcefoto-snippet-productcode="juza:tamron_28-75iii_f2-8g2" ><a target="_blank" rel="nofollow" 
+		href="https://www.rcefoto.com/?s=Tamron%2028-75mm%20f%2F2.8%20Di%20III%20VXD%20G2&amp;utm_source=juza&amp;utm_medium=jsapi_snippet_static&amp;utm_campaign=recensionejuza">
+		<b>Tamron 28-75mm f/2.8 Di III VXD G2</b>, acquista usato garantito su RCE Foto <img alt="RCE Foto" src="shared_files/layout/logo_rce70x22.jpg" 
+		style="width:70px; height:22px; vertical-align:middle; border-radius:5px; border-color:#FFFFFF; border-style:solid; border-width:3px"></a></div><br><span style="font-size:15px"><b>Mercatino JuzaPhoto</b>: compravendite usato tra privati</span>
+			<br><br><a style="font-size:15px" href="#" onclick="toggle_visibility('box_mercatino_juza'); return false">Mostra Annunci &raquo;</a>
+			
+			<div id="box_mercatino_juza" style="display: none"><br><div style="display:inline-table; width:100%;"><div style="overflow: hidden; float:left; margin:10px; height: 150px; width:150px; border-radius:8px; position:relative; 
+				background-image: url('uploads/uploads_mercatino/sell_5395297_small.jpg'); background-size: 100% 100%;">
+				<div class="s_upper_label" style="font-size:11px">di Alberto F.</div>
+				<a href="topic2.php?l=it&amp;t=5395297" class="s_clickable_linkblock"></a>
+				<div class="s_lower_box_label"><b>550 &euro; </b></div>
+				</div><div style="overflow: hidden; float:left; margin:10px; height: 150px; width:150px; border-radius:8px; position:relative; 
+				background-image: url('uploads/uploads_mercatino/sell_5363322_small.jpg'); background-size: 100% 100%;">
+				<div class="s_upper_label" style="font-size:11px">di Antoneddu89</div>
+				<a href="topic2.php?l=it&amp;t=5363322" class="s_clickable_linkblock"></a>
+				<div class="s_lower_box_label"><b>550 &euro; </b></div>
+				</div><div style="overflow: hidden; float:left; margin:10px; height: 150px; width:150px; border-radius:8px; position:relative; 
+				background-image: url('uploads/uploads_mercatino/sell_5354949_small.jpg'); background-size: 100% 100%;">
+				<div class="s_upper_label" style="font-size:11px">di Il_jack</div>
+				<a href="topic2.php?l=it&amp;t=5354949" class="s_clickable_linkblock"></a>
+				<div class="s_lower_box_label"><b>650 &euro; </b></div>
+				</div></div><br><br>
+			<a style="font-size:16px" href="mercatino.php?f=29&amp;o=cerca2&amp;r=2128" >Mostra tutti gli annunci usato &raquo;</a><br></div><br><br><br></td></tr></table></td><td style="width:170px; vertical-align:top; text-align:center" ><a onclick="ajax_bannerclicks('160');" rel="nofollow" target="_blank" href="https://www.rcefoto.com/vendi-o-scambia-il-tuo-usato-fotografico/?trade=all"><img style="width:160px; height:600px; margin-bottom:5px" src="uploads/rce_banner/zbnr_17965429972.jpg" alt="RCE Foto"></a><br><br><span class="style_firma" style="opacity:0.6; font-size:11px">Metti la tua pubblicit&agrave; su JuzaPhoto (<a href="article.php?l=it&amp;article=spazio_pubblicitario">info</a>)</span></div></td></tr></table><br><br><a id="page_reviews"></a><h2>Recensioni<a id="opinioni"></a></h2><div id="box_nuovo_argomento" class="s_infobox" style="padding:12px;"><h2>Che cosa ne pensi?</h2><br>
+	<i>Vuoi dire la tua? Per aggiungere la tua opinione <b><a href="join.php?l=it">iscriviti a JuzaPhoto</a></b>, &egrave; semplice e gratuito!<br><br>
+	Non solo: iscrivendoti potrai creare una tua pagina personale, pubblicare foto, ricevere commenti, partecipare alle discussioni e sfruttare tutte le 
+	funzionalit&agrave; di JuzaPhoto. Con oltre <b>
+		264000</b> iscritti, c'&egrave; spazio per tutti, dal principiante al professionista.</i><br><br></div><br><br><a id="73811"><br></a><table style="border-spacing: 0px; width:100%"><tr><td class="s_avatarbox" ><div style="padding:6px; text-align:center; font-size:13px; width:128px; overflow:hidden; white-space: nowrap;" ><a href="me.php?l=it&amp;p=141432">MassiCricco</a></div>
+		<div style="position:relative; padding:0px; height:150px; overflow:hidden"><a href="me.php?l=it&amp;p=141432"><img style="height:150px; width:150px;" src="uploads/uploads_avatar/av_141432_52783.jpg" alt="avatar"></a><img src="shared_files/layout/senior_button_new.gif" class="s_avatar_statusbutton" alt="senior"></div></td><td class="s_newsbox" style="position:relative; vertical-align:top; border-left-style: none; max-width:500px; overflow: hidden; min-height:130px; padding:10px; 
+			 border-top-left-radius:0px; border-bottom-left-radius:0px; word-wrap: break-word;"><span style="font-size:12px; opacity:0.25;">inviato il 11 Agosto 2026 </span><br><br><b>Pro:</b> Luminoso, leggero, nitidissimo anche a T.A., distanza minima di messa a fuoco eccellente, tropicalizzato, tasto funzione programmabile, economico<br><br><b>Contro:</b> Se proprio vogliamo trovargli un difetto, non parte da 24mm<br><br><b>Opinione:</b> Dopo lunghe riflessioni sulla necessità di dotare il mio corredo fotografico di uno zoom standard luminoso e di qualità e dopo aver scartato a priori il leggendario Nikkor Z 24-70 f/2.8 S della prima serie per peso, ingombro, attacco filtri da 82mm e costo eccessivo anche nell’usato (non parliamo della versione II per la quale occorre accendere un mutuo), ho valutato l’acquisto di un 28-75 f/2.8. Mi sono stati proposti allo stesso prezzo il 28-75 G2 nuovo con garanzia Tamron di 10 anni oppure un Nikkor Z 28-75 f/2.8 usato in ottime condizioni ma a fine garanzia. Grazie alle recensioni su Juzaphoto ho deciso di acquistare il Tamron e ne sono molto soddisfatto: lo schema ottico rinnovato conferisce a questo obiettivo un’ottima nitidezza anche a tutta apertura e il f/2.8 costante lo rende un obiettivo versatile in molte situazioni fotografiche: dal ritratto ambientato ai primi piani fino alla street e alle foto di panorami. La costruzione è buona e l’obiettivo è leggero e trasportabile senza appesantire troppo lo zaino. Il limite del grandangolo a 28mm non lo percepisco come un problema: nelle situazioni in cui ho bisogno di un angolo più ampio ho già l’eccellente Nikkor 14-30 f/4.0 S. Le ghiere sono fluide e scorrevoli e il tasto funzione programmabile sul barilotto è utile in molte occasioni con la Nikon Z6 III. La filettatura da 67mm mi permette di usare gran parte dei filtri che utilizzo abitualmente senza doverli ricomprare per adattarli a un diametro della lente frontale più ampio. Si può facilmente aggiornare il firmware collegando un cavo USB-C all’apposita presa presente sul barilotto. Ha un buon livello di tropicalizzazione (pioggia leggera, spruzzi d’acqua), anche se non ci andrei a fare i safari. Paraluce in plastica incluso di buona qualità. Insomma, uno zoom standard luminoso solido e versatile da portare sempre nello zaino. Voto: 9.5-10.</td></tr></table><a id="73735"><br></a><table style="border-spacing: 0px; width:100%"><tr><td class="s_avatarbox" ><div style="padding:6px; text-align:center; font-size:13px; width:128px; overflow:hidden; white-space: nowrap;" ><a href="me.php?l=it&amp;p=258721">Johnny1982</a></div>
+		<div style="position:relative; padding:0px; height:150px; overflow:hidden"><a href="me.php?l=it&amp;p=258721"><img style="height:150px; width:150px;" src="shared_files/layout/avatar_letters/avatar_letter_j.jpg" alt="avatar"></a><img src="shared_files/layout/senior_button_new.gif" class="s_avatar_statusbutton" alt="senior"></div></td><td class="s_newsbox" style="position:relative; vertical-align:top; border-left-style: none; max-width:500px; overflow: hidden; min-height:130px; padding:10px; 
+			 border-top-left-radius:0px; border-bottom-left-radius:0px; word-wrap: break-word;"><span style="font-size:12px; opacity:0.25;">inviato il 9 Luglio 2026 </span><br><br><b>Pro:</b> Prezzo , distanza da messa a fuoco, QI<br><br><b>Contro:</b> niente , manca giusto la ghiera dell&#039;apertura<br><br><b>Opinione:</b> L&#039;avevo provata in passato ed alla fine ora si trova a prezzi così modici che vale la pena prenderli, ho il 24-50 sony 2.8 ed anche l&#039;85mm sony 1.8, ma volevo una lente che permettesse nelel occasioni di feste magari al chiuso si poter usare una sola lente , sono un pò allergico alle soluzioni pesanti (i 24-70 costano e pesano di più) e non volevo spenderci troppo. Il risultato fotografico è ottimo , ho già il 70-180 G2 e qui ritrovo la stessa caratteristica e qualità ottica. data inoltre una distanza minima di messa a fuoco molto più corsa degli 85mm fissi standard porta a poter fare primi piani del viso anche molto ravvicinati senza che vada in pappa il focus. 75 vs i 70mm che comunemente hanno gli zoom alla fine fan sempre comodo 5mm in più ... per occasioni dove si va dalle foto di gruppo al ritratto ... senza dubbio una bella lente fotografica. Per chi poi ha poco budget e deve comprare una sola lente penso che sia &quot;la lente&quot; ai circa 600€ che si trova fondamentalmente non c&#039;è assolutamente nulla di paragonabile.</td></tr></table><a id="73272"><br></a><table style="border-spacing: 0px; width:100%"><tr><td class="s_avatarbox" ><div style="padding:6px; text-align:center; font-size:13px; width:128px; overflow:hidden; white-space: nowrap;" ><a href="me.php?l=it&amp;p=106598">Diego Camorani</a></div>
+		<div style="position:relative; padding:0px; height:150px; overflow:hidden"><a href="me.php?l=it&amp;p=106598"><img style="height:150px; width:150px;" src="uploads/uploads_avatar/av_106598_82285.jpg" alt="avatar"></a><img src="shared_files/layout/senior_button_new.gif" class="s_avatar_statusbutton" alt="senior"></div></td><td class="s_newsbox" style="position:relative; vertical-align:top; border-left-style: none; max-width:500px; overflow: hidden; min-height:130px; padding:10px; 
+			 border-top-left-radius:0px; border-bottom-left-radius:0px; word-wrap: break-word;"><span style="font-size:12px; opacity:0.25;">inviato il 1 Febbraio 2026 </span><br><br><b>Pro:</b> rapporto qualit&agrave; prezzo<br><br><b>Contro:</b> nulla<br><br><b>Opinione:</b> Questo Tamron 28-75 f 2.8 &egrave; stata una piacevole sorpresa, leggero, luminoso, economico e con un ottima qualit&agrave; d&#39; immagine. In abbinamento con il Batis 18mm f 2.8 rappresenta un mini corredo da montagna molto leggero e mi permette di coprire quasi tutte le esigenze. (al limite aggiungendo il 70-200 f 2.8 II con i due moltiplicatori quando ce la necessit&agrave;.) In definitiva sono soddisfatto di questa lente e ne consiglio l&#39;acquisto. voto 9,5</td></tr></table><a id="73222"><br></a><table style="border-spacing: 0px; width:100%"><tr><td class="s_avatarbox" ><div style="padding:6px; text-align:center; font-size:13px; width:128px; overflow:hidden; white-space: nowrap;" ><a href="me.php?l=it&amp;p=147434">Impaolo87</a></div>
+		<div style="position:relative; padding:0px; height:150px; overflow:hidden"><a href="me.php?l=it&amp;p=147434"><img style="height:150px; width:150px;" src="uploads/uploads_avatar/av_147434_90724.jpg" alt="avatar"></a><img src="shared_files/layout/junior_button_new.gif" class="s_avatar_statusbutton" alt="junior"></div></td><td class="s_newsbox" style="position:relative; vertical-align:top; border-left-style: none; max-width:500px; overflow: hidden; min-height:130px; padding:10px; 
+			 border-top-left-radius:0px; border-bottom-left-radius:0px; word-wrap: break-word;"><span style="font-size:12px; opacity:0.25;">inviato il 22 Gennaio 2026 </span><br><br><b>Pro:</b> Peso, dimensioni, ingrandimento, qualità ottica ed autofocus, prezzo<br><br><b>Contro:</b> Nulla<br><br><b>Opinione:</b> Usato in viaggio, ne ho apprezzato il peso e dimensioni ridotte (considerato il tipo di ottica) e la buona versatilità. Ok anche l&#039;autofocus e la resa delle immagini a tutte le focali. Possibile scattare anche qualche foto a discreti ingrandimenti! Contro direi nulla, ma bisogna tenere presente che 28mm sono ben diversi da 24, specialmente in video dove ci possono essere crop della fotocamera. In conclusione ottimo zoom. 9.5</td></tr></table><a id="72714"><br></a><table style="border-spacing: 0px; width:100%"><tr><td class="s_avatarbox" ><div style="padding:6px; text-align:center; font-size:13px; width:128px; overflow:hidden; white-space: nowrap;" ><a href="me.php?l=it&amp;p=140859">Nonno Baker</a></div>
+		<div style="position:relative; padding:0px; height:150px; overflow:hidden"><a href="me.php?l=it&amp;p=140859"><img style="height:150px; width:150px;" src="shared_files/layout/avatar_letters/avatar_letter_n.jpg" alt="avatar"></a><img src="shared_files/layout/senior_button_new.gif" class="s_avatar_statusbutton" alt="senior"></div></td><td class="s_newsbox" style="position:relative; vertical-align:top; border-left-style: none; max-width:500px; overflow: hidden; min-height:130px; padding:10px; 
+			 border-top-left-radius:0px; border-bottom-left-radius:0px; word-wrap: break-word;"><span style="font-size:12px; opacity:0.25;">inviato il 4 Settembre 2025 </span><br><br><b>Pro:</b> Manifattura, materiali, AF, nitidezza, tropicalizzazione.<br><br><b>Contro:</b> Zoom non interno, innesto paraluce.<br><br><b>Opinione:</b> I pro li ho elencati. Il contro &egrave; comunque ininfluente ai fini del risultato. Dopo anni di ottiche fisse (di qualit&agrave;) ho acquistato questo zoom luminoso e ne sono rimasto sorpreso. Molto nitido e utilizzabilissimo a TA, con una qualit&agrave; di immagine molto buona almeno fino a f/9 (oltre non chiudo praticamente mai). Lo uso su Nikon Z5II e prevalentemente per ritrattistica in studio, l&#39;aggancio dell&#39;occhio in AF &egrave; sempre fulmineo e preciso. Ghiere, nel mio esemplare, fluide il punto giusto. Ormai non lo stacco pi&ugrave; se non quando mi serve maggiore luminosit&agrave;. Molto fastidioso da agganciare il paraluce, specialmente in posizione di riposo. Straconsigliato anche per l&#39;eccellente rapporto prezzo/prestazioni.</td></tr></table><br><div class="s_newsbox" style="font-size:18px; padding:10px; padding-right:30px; min-height: 20px; width:500px; overflow:hidden; border-radius:0px; 
+		border-top-right-radius:25px; border-bottom-right-radius:25px; position:relative;">
+		<span class="s_simil_link" >Sono presenti altre 11 recensioni. Mostra tutte &raquo;</span>
+		<a href="recensione.php?l=it&amp;t=tamron_28-75iii_f2-8g2&amp;o=opinioni" class="s_clickable_linkblock"></a></div><br><br><br><h2>Foto scattate con Tamron 28-75mm f/2.8 Di III VXD G2<a id="fotoesempio"></a></h2><div class="s_photogrid"><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5382630"><img src='https://www.juzaphoto.com/uploads/uploads/5382630_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Padule dí Fucecchio</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=79464">Mauritac</a><br><b>69</b> commenti, 
+			3066 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4451657"><img src='https://img4.r3-it.storage.cloud.it/uploads/4451657_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Backstroke</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=175875">D2okie</a><br><b>47</b> commenti, 
+			8293 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4521679"><img src='https://img4.r3-it.storage.cloud.it/uploads/4521679_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Il camino nella taverna..</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=231278">Christian Giammarini</a><br><b>112</b> commenti, 
+			18381 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4576821"><img src='https://img4.r3-it.storage.cloud.it/uploads/4576821_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Back sub</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=175875">D2okie</a><br><b>37</b> commenti, 
+			5440 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5181984"><img src='https://img4.r3-it.storage.cloud.it/uploads/5181984_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Francesca</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>40</b> commenti, 
+			3900 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4532281"><img src='https://img4.r3-it.storage.cloud.it/uploads/4532281_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">La fiamma bianca..</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=231278">Christian Giammarini</a><br><b>106</b> commenti, 
+			9007 visite<br></span></div></div><div class="s_photobox2" style="border-color: transparent; background-color: transparent;"><br><br><div style="width:300px; height:250px; border-style: solid; border-width:1px; border-color:#000000; margin-left:auto; margin-right:auto" 
+	data-rcefoto-init="banner-v1" data-rcefoto-banner-productgender="m" data-rcefoto-banner-type="dynamic"
+	data-rcefoto-banner-productname="Tamron 28-75mm f/2.8 Di III VXD G2" data-rcefoto-banner-productcode="juza:tamron_28-75iii_f2-8g2" 
+	>RCE</div><br><span class="style_firma" style="font-size:11px">Metti la tua pubblicit&agrave; su JuzaPhoto 
+	(<a href="article.php?l=it&amp;article=spazio_pubblicitario">info</a>)</span></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4528211"><img src='https://img4.r3-it.storage.cloud.it/uploads/4528211_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">La laguna dorata..</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=231278">Christian Giammarini</a><br><b>91</b> commenti, 
+			11108 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4849135"><img src='https://img4.r3-it.storage.cloud.it/uploads/4849135_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Summer game</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=97267">Marco Neri</a><br><b>85</b> commenti, 
+			4962 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4727078"><img src='https://img4.r3-it.storage.cloud.it/uploads/4727078_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Sibylla</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>20</b> commenti, 
+			5810 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4803409"><img src='https://img4.r3-it.storage.cloud.it/uploads/4803409_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Gio ed Ale</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>32</b> commenti, 
+			7059 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5022678"><img src='https://img4.r3-it.storage.cloud.it/uploads/5022678_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">&quot;Le Mont St Michel&quot;</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=137533">Scaby</a><br><b>36</b> commenti, 
+			3919 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5066196"><img src='https://img4.r3-it.storage.cloud.it/uploads/5066196_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Feeling blue</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=97267">Marco Neri</a><br><b>84</b> commenti, 
+			3778 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4542005"><img src='https://img4.r3-it.storage.cloud.it/uploads/4542005_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Fiori di bosco..</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=231278">Christian Giammarini</a><br><b>82</b> commenti, 
+			5366 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4828054"><img src='https://img4.r3-it.storage.cloud.it/uploads/4828054_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Boneswimmer</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=175875">D2okie</a><br><b>20</b> commenti, 
+			3607 visite &nbsp;<img alt="[editors pick]" style="height:15px; border-style:solid; border-width:1px; border-color: #7CABDA; border-radius: 5px;" 
+				src="shared_files/layout/ep_badge.jpg"><br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4784741"><img src='https://img4.r3-it.storage.cloud.it/uploads/4784741_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Lovely read..</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=231278">Christian Giammarini</a><br><b>48</b> commenti, 
+			5108 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5340229"><img src='https://img4.r3-it.storage.cloud.it/uploads/5340229_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Chiare, fresche et dolci acque, Rosenlaui BE, Svizzera</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=141432">MassiCricco</a><br><b>85</b> commenti, 
+			1682 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4525402"><img src='https://img4.r3-it.storage.cloud.it/uploads/4525402_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Burning Fire..</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=231278">Christian Giammarini</a><br><b>159</b> commenti, 
+			10533 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4471266"><img src='https://img4.r3-it.storage.cloud.it/uploads/4471266_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Times that were</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=30657">Siragusa.v</a><br><b>54</b> commenti, 
+			4084 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4819315"><img src='https://img4.r3-it.storage.cloud.it/uploads/4819315_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Alessandra</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>20</b> commenti, 
+			3920 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5205302"><img src='https://img4.r3-it.storage.cloud.it/uploads/5205302_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Mariaelena</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>21</b> commenti, 
+			1745 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5060944"><img src='https://img4.r3-it.storage.cloud.it/uploads/5060944_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">A me gli occhi</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=97267">Marco Neri</a><br><b>46</b> commenti, 
+			1532 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5043226"><img src='https://img4.r3-it.storage.cloud.it/uploads/5043226_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Tra le righe</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=97267">Marco Neri</a><br><b>52</b> commenti, 
+			1689 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4869126"><img src='https://img4.r3-it.storage.cloud.it/uploads/4869126_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Laguna blu</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=97267">Marco Neri</a><br><b>55</b> commenti, 
+			2293 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4646231"><img src='https://img4.r3-it.storage.cloud.it/uploads/4646231_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Castello del boccale</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=79464">Mauritac</a><br><b>14</b> commenti, 
+			2272 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4853035"><img src='https://img4.r3-it.storage.cloud.it/uploads/4853035_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Omaggio ad Erwitt</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=259179">Sorbal_photo</a><br><b>10</b> commenti, 
+			1532 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4744430"><img src='https://img4.r3-it.storage.cloud.it/uploads/4744430_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Eleonora</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>29</b> commenti, 
+			3197 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4811925"><img src='https://img4.r3-it.storage.cloud.it/uploads/4811925_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Sweet girl..</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=231278">Christian Giammarini</a><br><b>27</b> commenti, 
+			2996 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4365139"><img src='https://img4.r3-it.storage.cloud.it/uploads/4365139_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Senza Titolo</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=231278">Christian Giammarini</a><br><b>66</b> commenti, 
+			3659 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5357436"><img src='https://www.juzaphoto.com/uploads/uploads/5357436_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Notifiche divine</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=29510">Acromion69</a><br><b>40</b> commenti, 
+			798 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4489527"><img src='https://img4.r3-it.storage.cloud.it/uploads/4489527_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Giorgia</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>23</b> commenti, 
+			2570 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4463281"><img src='https://img4.r3-it.storage.cloud.it/uploads/4463281_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Lisa 3</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>14</b> commenti, 
+			3689 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4603809"><img src='https://img4.r3-it.storage.cloud.it/uploads/4603809_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">True Love</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=247378">Glenatt</a><br><b>15</b> commenti, 
+			2313 visite<br></span></div></div><div class="s_photobox2" style="border-color: transparent; background-color: transparent;"><br><br><div style="width:300px; height:250px; border-style: solid; border-width:1px; border-color:#000000; margin-left:auto; margin-right:auto" 
+	data-rcefoto-init="banner-v1" data-rcefoto-banner-productgender="m" data-rcefoto-banner-type="dynamic"
+	data-rcefoto-banner-productname="Tamron 28-75mm f/2.8 Di III VXD G2" data-rcefoto-banner-productcode="juza:tamron_28-75iii_f2-8g2" 
+	>RCE</div><br><span class="style_firma" style="font-size:11px">Metti la tua pubblicit&agrave; su JuzaPhoto 
+	(<a href="article.php?l=it&amp;article=spazio_pubblicitario">info</a>)</span></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4492928"><img src='https://img4.r3-it.storage.cloud.it/uploads/4492928_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Elena</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>13</b> commenti, 
+			2616 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5302161"><img src='https://img4.r3-it.storage.cloud.it/uploads/5302161_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Alice</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>20</b> commenti, 
+			1107 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5037012"><img src='https://img4.r3-it.storage.cloud.it/uploads/5037012_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Ricarica</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=97267">Marco Neri</a><br><b>29</b> commenti, 
+			1212 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=4675466"><img src='https://img4.r3-it.storage.cloud.it/uploads/4675466_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Sparviere ambientato</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=90555">Alex 1986</a><br><b>43</b> commenti, 
+			2823 visite<br></span></div></div><div class="s_photobox2" ><a href="galleria.php?l=it&amp;t=5227656"><img src='https://img4.r3-it.storage.cloud.it/uploads/5227656_m.jpg' style="max-width:105%; max-height:105%;" alt="Foto"></a>
+			<div class="s_photobox_dida"><div style="font-size:15px;padding-bottom:5px">Mariel</div> 
+			<span style="font-size: 12px" class="style_firma">di 
+			<a href="me.php?l=it&amp;p=107343">Renzo Carraro</a><br><b>12</b> commenti, 
+			968 visite<br></span></div></div></div><br><br><br><div class="s_nextpagebox"><a href="recensione.php?l=it&o=photos&t=tamron_28-75iii_f2-8g2&show=2" class="s_clickable_linkblock"></a><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/4729265_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/5347174_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/4972600_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/5291469_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/5211147_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://www.juzaphoto.com/uploads/uploads/5383440_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/5346478_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/4457907_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/4479721_ms.jpg" alt=""><img style="width:180px; min-height:120px; vertical-align: top; margin-top:0px;" 
+				src="https://img4.r3-it.storage.cloud.it/uploads/4464787_ms.jpg" alt=""><div style="position:absolute; top:15px; left:40px; color:white; font-size: 70px">Pagina Successiva &raquo;</div></div><br><br><br><br><i><span style="opacity:0.4; font-size:12px">Le foto di esempio vengono selezionate automaticamente tra tutte le foto pubblicate dai membri di JuzaPhoto, in base a obiettivo e fotocamera inseriti nei dati tecnici. Nel caso di evidenti incongruenze (es. foto scattate con obiettivi o fotocamere non ancora in commercio), potete contribuire a migliorare la scheda segnalando all'utente la svista (cliccate sulla foto e quindi sul nome utente, si aprir&agrave; la pagina personale dell'utente da cui potete inviargli un messaggi privato). </span></i><br><br><br><br><div class="s_breadcumbs" ><ol itemscope itemtype="https://schema.org/BreadcrumbList" style="display:inline-block; margin:0px; padding:0px"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it"><span itemprop="name">Recensioni</span></a><meta itemprop="position" content="1" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;page=indexobiettivi"><span itemprop="name">Obiettivi</span></a><meta itemprop="position" content="2" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;page=obiettivi_tamron"><span itemprop="name">Obiettivi Tamron</span></a><meta itemprop="position" content="3" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;t=tamron_28-75iii_f2-8g2"><span itemprop="name">Tamron 28-75mm f/2.8 Di III VXD G2</span></a><meta itemprop="position" content="4" /></li></ol></div><br><br><br></div><a class="s_newsbox" style="margin-top:-12px; min-height:0px; padding:3px; padding-right:10px; border-radius:0px; border-top-left-radius:10px; 
+		float:right; font-size:24px;" href="#top">&nbsp;&Hat;</a></div><br>
+	
+	<div style="text-align:center;"><div class="style_firma" style="display: inline-block; position:relative; top:4px; font-size:12px; font-style:normal"><img src="shared_files/layout/i_info.png" style="width:15px"> <span style="font-size:14px;">JuzaPhoto contiene link affiliati Amazon ed Ebay e riceve una commissione in caso di acquisto attraverso link affiliati.</span><br><br><a onclick="Set_Cookie( 'juzaphotomobile', 'mobile', '30', '/', '', '' );" href="home.php?l=it">Versione per smartphone</a> - 
+	<b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0b617e716a4b617e716a7b63647f6425686466">[email&#160;protected]</a></b> - <a target="_blank" href="article.php?l=it&amp;article=terms_service_privacy">Termini di utilizzo e Privacy</a> - 
+	<a href="myprofile.php?l=it&pg=cookie">Preferenze Cookie</a> - P. IVA 01501900334 - REA 167997- PEC <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1278676873526277713c78676873627a7d667d3c717d7f">[email&#160;protected]</a><br><br><a href="https://www.juzaphoto.com">www.juzaphoto.com</a> - <a href="https://www.autoelettrica101.it" target="_blank" >www.autoelettrica101.it</a> </div><br><p class="style_firma" style="font-size:12px; letter-spacing: 4px; font-style:normal">Possa la Bellezza Essere Ovunque Attorno a Me</p><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+document.addEventListener('click', function (e) {
+
+    var btn = e.target.closest('.btn-like, .btn-unlike');
+    if (!btn) return;
+
+    e.preventDefault();
+
+    var wrapper = btn.closest('.like-wrapper');
+    if (!wrapper) return;
+
+    var topic  = wrapper.getAttribute('data-topic');
+    var isLike = btn.classList.contains('btn-like');
+    var action = isLike ? 'like' : 'unlike';
+
+    AddLike(topic, action);
+
+    wrapper.querySelector('.btn-like').style.display   = isLike ? 'none' : 'inline';
+    wrapper.querySelector('.btn-unlike').style.display = isLike ? 'inline' : 'none';
+});
+</script></div><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67f88ab8fabed16',t:'MTc5Njk0MDE0Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67f88ab8fabed16',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="it"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name='description' content='Recensioni, opinioni, caratteristiche tecniche e foto di esempio di tutte le fotocamere Sony' ><title>Fotocamere Sony : Caratteristiche e Opinioni | JuzaPhoto</title><script type="text/javascript" src="https://dynamic.rcefoto.com/jsapi/rcefoto-v1.js" async></script><script>
+function showFamily(str, str2) {
+    const target = document.getElementById(str2);
+
+    if (!target) return false;
+
+    if (!str) {
+        target.innerHTML = "";
+        return false;
+    }
+
+    fetch("ajax_lifelists.php?l=it&familylist=" + encodeURIComponent(str))
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(response.status);
+            }
+            return response.text();
+        })
+        .then(html => {
+            target.innerHTML = html;
+        })
+        .catch(error => {
+            console.error("AJAX error:", error);
+        });
+
+    return false;
+}
+</script><script>
+function createAutocomplete(inputId, listId, dataArray) {
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+
+    function syncWidth() {
+        list.style.width = input.offsetWidth + "px";
+    }
+
+    syncWidth();
+    window.addEventListener("resize", syncWidth);
+
+    input.addEventListener("input", function () {
+        const value = this.value.toLowerCase().trim();
+        list.innerHTML = "";
+
+        if (!value) {
+            list.style.display = "none";
+            return;
+        }
+
+        const matches = dataArray.filter(item =>
+            item.toLowerCase().includes(value)
+        );
+
+        if (matches.length === 0) {
+            list.style.display = "none";
+            return;
+        }
+
+        matches.forEach(itemText => {
+            const item = document.createElement("div");
+            item.textContent = itemText;
+
+            item.style.padding = "8px";
+            item.style.cursor = "pointer";
+            item.style.color = "#000"; 
+
+            item.addEventListener("mouseover", () => {
+                item.style.background = "#f0f0f0";
+            });
+
+            item.addEventListener("mouseout", () => {
+                item.style.background = "#fff";
+            });
+
+            item.addEventListener("click", () => {
+                input.value = itemText;
+                list.innerHTML = "";
+                list.style.display = "none";
+            });
+
+            list.appendChild(item);
+        });
+
+        list.style.display = "block";
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!e.target.closest("#" + inputId)) {
+            list.innerHTML = "";
+            list.style.display = "none";
+        }
+    });
+}
+</script><script>
+	function change_image_new1() {
+	foto01.style.display='block';
+	foto02.style.display='none';
+	foto03.style.display='none';
+		
+	icona01.style.opacity='0.4';
+	icona02.style.opacity='1.0';
+	icona03.style.opacity='1.0';
+}
+
+function change_image_new2() {
+	foto01.style.display='none';
+	foto02.style.display='block';
+	foto03.style.display='none';
+				
+	icona02.style.opacity='0.4';
+	icona01.style.opacity='1.0';
+	icona03.style.opacity='1.0';
+}
+
+function change_image_new3() {
+	foto01.style.display='none';
+	foto02.style.display='none';
+	foto03.style.display='block';
+				
+	icona03.style.opacity='0.4';
+	icona01.style.opacity='1.0';
+	icona02.style.opacity='1.0';
+}
+</script>
+<script>
+function ajax_brandlist(listboxname, boxname, brandname, lenscam, xlingua, numero_select = 1) {
+    var xmlhttp = new XMLHttpRequest();
+
+    xmlhttp.onreadystatechange = function () {
+        if (xmlhttp.readyState === 4 && xmlhttp.status === 200) {
+            var box = document.getElementById(listboxname);
+            box.innerHTML = xmlhttp.responseText;
+            box.style.display = 'block';
+        }
+    };
+
+    xmlhttp.open(
+        "GET",
+        "ajax_brandlist_new.php"
+        + "?listboxname=" + encodeURIComponent(listboxname)
+        + "&boxname=" + encodeURIComponent(boxname)
+        + "&brand=" + encodeURIComponent(brandname)
+        + "&lenscam=" + encodeURIComponent(lenscam)
+        + "&l=" + encodeURIComponent(xlingua)
+        + "&numero_select=" + encodeURIComponent(numero_select),
+        true
+    );
+    xmlhttp.send();
+}
+</script><script>
+function toggle_arrows_opacity() {
+	var e = document.getElementById('photo_arrow_l');
+	if(e.style.opacity == '0')	e.style.opacity = '1.0';
+	else	e.style.opacity = '0';
+	
+	var g = document.getElementById('photo_arrow_r');
+	if(g.style.opacity == '0')	g.style.opacity = '1.0';
+	else	g.style.opacity = '0';
+	
+	var h = document.getElementById('photo_arrow_down');
+	if(h.style.opacity == '0')	h.style.opacity = '1.0';
+	else	h.style.opacity = '0';
+	
+	var up = document.getElementById('photo_arrow_up');
+	if(up.style.opacity == '0')	up.style.opacity = '1.0';
+	else	up.style.opacity = '0';
+}
+</script><script>
+(function () {
+
+  function insertBBCode(textarea, open, close) {
+    textarea.focus();
+
+    const start = textarea.selectionStart;
+    const end   = textarea.selectionEnd;
+
+    const before = textarea.value.slice(0, start);
+    const selected = textarea.value.slice(start, end);
+    const after = textarea.value.slice(end);
+
+    textarea.value = before + open + selected + close + after;
+
+    const pos = start + open.length + selected.length + close.length;
+    textarea.setSelectionRange(pos, pos);
+  }
+
+  document.addEventListener('click', function (e) {
+    const button = e.target.closest('[data-open]');
+    if (!button) return;
+
+    const toolbar = button.closest('.bbcode-toolbar');
+    if (!toolbar) return;
+
+    const targetId = toolbar.dataset.target;
+    const textarea = document.getElementById(targetId);
+    if (!textarea) return;
+
+    insertBBCode(textarea, button.dataset.open, button.dataset.close || '');
+  });
+
+})();
+</script><script>
+function AddLike(topic, nosi, lingua) {
+
+    var xmlhttp;
+
+    if (window.XMLHttpRequest) {
+        xmlhttp = new XMLHttpRequest();
+    } else {
+        xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+    }
+
+    xmlhttp.onreadystatechange = function () {
+        if (xmlhttp.readyState === 4 && xmlhttp.status === 200) {
+
+            // aggiorna il box "Piace a ..."
+            var box = document.getElementById(topic);
+            if (box) {
+                box.innerHTML = xmlhttp.responseText;
+            }
+        }
+    };
+
+    xmlhttp.open(
+        "GET",
+        "ajax_like.php?t=" + encodeURIComponent(topic) +
+        "&nosi=" + encodeURIComponent(nosi) +
+        "&l=" + encodeURIComponent(lingua),
+        true
+    );
+
+    xmlhttp.send();
+}
+
+
+
+function ajax_segnalibri(topic2,nosi2) {
+	if (window.XMLHttpRequest)  { // code for IE7+, Firefox, Chrome, Opera, Safari
+		xmlhttp=new XMLHttpRequest();
+	}
+	else  { // code for IE6, IE5
+		xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+	}
+	xmlhttp.onreadystatechange=function()  {
+		if (xmlhttp.readyState==4 && xmlhttp.status==200)   {
+			eval("document.getElementById('segn_nomail" + topic2 + "').innerHTML=xmlhttp.responseText;");
+		}
+	}
+	xmlhttp.open("GET","ajax_segnalibri.php?t="+topic2+"&nosi="+nosi2);
+	xmlhttp.send();
+}
+</script><script>
+function ajax_bannerclicks(bannerid) {
+	if (window.XMLHttpRequest)  { // code for IE7+, Firefox, Chrome, Opera, Safari
+		xmlhttp=new XMLHttpRequest();
+	}
+	else  { // code for IE6, IE5
+		xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+	}
+	xmlhttp.open("GET","ajax_counter.php?idbanner="+bannerid);
+	xmlhttp.send();
+}
+</script><script>
+function Set_Cookie( name, value, expires, path, domain, secure )
+{
+// set time, it's in milliseconds
+var today = new Date();
+today.setTime( today.getTime() );
+
+if ( expires )
+{
+expires = expires * 1000 * 60 * 60 * 24;
+}
+var expires_date = new Date( today.getTime() + (expires) );
+
+document.cookie = name + "=" +escape( value ) +
+( ( expires ) ? ";expires=" + expires_date.toGMTString() : "" ) +
+( ( path ) ? ";path=" + path : "" ) +
+( ( domain ) ? ";domain=" + domain : "" ) +
+( ( secure ) ? ";secure" : "" );
+}
+</script>	<script type="text/javascript">
+	function toggle_visibility(id) {
+		var e = document.getElementById(id);
+		if(e.style.display == 'none')	e.style.display = 'block';
+		else	e.style.display = 'none';
+	}
+	</script>
+	
+	<script type="text/javascript">
+	function toggle_visibility_inline(id) {
+		var e = document.getElementById(id);
+		if(e.style.display == 'none')	e.style.display = 'inline-block';
+		else	e.style.display = 'none';
+	}
+	
+	function toggle_visibility_inline2(id) {
+		var e = document.getElementById(id);
+		e.style.display = 'inline-block';
+	}
+	</script>
+	
+	<script type="text/javascript">
+	function toggle_visibility2(id) {
+		var e = document.getElementById(id);
+		e.style.display = 'block';
+	}
+	function toggle_visibility3(id) {
+		var e = document.getElementById(id);
+		if (e) {
+			e.style.display = 'none';
+		}
+	}
+	
+	function hide_visibility(ids) {
+		ids.forEach(function(id) {
+			var e = document.getElementById(id);
+			if (e) {
+				e.style.display = 'none';
+			}
+		});
+	}
+	</script>
+		<div id="fb-root"></div>
+	<script>(function(d, s, id) {
+	  var js, fjs = d.getElementsByTagName(s)[0];
+	  if (d.getElementById(id)) return;
+	  js = d.createElement(s); js.id = id;
+	  js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.5";
+	  fjs.parentNode.insertBefore(js, fjs);
+	}(document, 'script', 'facebook-jssdk'));</script>
+	
+
+
+
+	<script type="text/javascript">
+	(function(d){
+	  var f = d.getElementsByTagName('SCRIPT')[0], p = d.createElement('SCRIPT');
+	  p.type = 'text/javascript';
+	  p.async = true;
+	  p.src = '//assets.pinterest.com/js/pinit.js';
+	  f.parentNode.insertBefore(p, f);
+	}(document));
+	</script><meta property="og:image" content="https://www.juzaphoto.com/shared_files/layout/logojuzaphoto_xfb.jpg" /><script>window._epn = {campaign:5337997170, smartPopover:false};</script><script src="https://epnt.ebay.com/static/epn-smart-tools.js"></script><link href="/css/juza75.css" rel=stylesheet type="text/css"> 
+</head>
+<body style="margin:1px"><div class="s_box_avvisocookie" >JuzaPhoto utilizza cookies tecnici e cookies di terze parti per ottimizzare la navigazione e per rendere possibile il funzionamento della maggior parte delle pagine; ad 
+	esempio, &egrave; necessario l'utilizzo dei cookie per registarsi e fare il login (<a href="article.php?l=it&article=terms_service_privacy#cookie">maggiori informazioni</a>). 
+	<br><br><b>Proseguendo nella navigazione confermi di aver letto e accettato i <a href="article.php?l=it&article=terms_service_privacy">
+	Termini di utilizzo e Privacy</a> e preso visione delle opzioni per la gestione dei cookie.</b><br><br><div style="text-align:right"><a href="javascript:location.reload(true)" 
+	onclick="Set_Cookie( 'juzaphoto_accept_cookie_privacy', 'ok', '360', '/', '', '' )">
+	<span class="s_btn_blue" style="padding:12px; padding-left:22px; padding-right:22px; font-size:18px; font-weight: normal; border-radius:4px; ">OK, confermo</span>
+	</a></div><br><br>Puoi gestire in qualsiasi momento le tue preferenze cookie dalla pagina <a href="myprofile.php?l=it&pg=cookie">Preferenze Cookie</a>, 
+		raggiugibile da qualsiasi pagina del sito tramite il link a fondo pagina, o direttamente tramite da qui:<br><br>	
+	<table style="width:98%; text-align:center"><tr>
+	<td style="width:33%; padding:4px;"><a href="javascript:location.reload(true)" onclick="Set_Cookie( 'juzaphoto_accept_cookie_privacy', 'ok', '360', '/', '', '' )">
+	<span class="s_btn_blue" style="width:80%; padding:12px; font-size:14px; font-weight: normal; border-radius:4px; ">Accetta Cookie</span></a></td>
+	<td style="width:33%; padding:4px;"><a href="myprofile.php?l=it&pg=cookie" onclick="Set_Cookie( 'juzaphoto_accept_cookie_privacy', 'ok', '360', '/', '', '' )">
+	<span class="s_btn_blue" style="width:80%; padding:12px; font-size:14px; font-weight: normal; border-radius:4px; ">Personalizza</span></a></td>
+	<td style="width:33%; padding:4px;"><a href="javascript:location.reload(true)" onclick="Set_Cookie( 'juzaphoto_accept_cookie_privacy', 'ok', '360', '/', '', '' ); 
+	Set_Cookie( 'juzaphoto_refuse_all_cookies', 'ok', '360', '/', '', '' )" >
+	<span class="s_btn_blue" style="width:80%; padding:12px; font-size:14px; font-weight: normal; border-radius:4px; ">Rifiuta Cookie</span></a></td>
+	</tr></table><br></div> <!--googleoff: index--><div style="margin-left: auto; margin-right: auto; width: 802px; margin-top:8px"><a onclick="ajax_bannerclicks('728');" href="https://www.rcefoto.com/vendi-o-scambia-il-tuo-usato-fotografico/?trade=all" rel="nofollow" target="_blank"><img style="width:800px; height:120px" src="uploads/rce_banner/zbnr_17965429971.jpg" alt="RCE Foto"></a></div><br> <!--googleon: index--><div class="s_main_div_juzaphoto" ><nav><div style="opacity: 0.94; display: grid; grid-template-columns: 13% 20% 19% 19% 14% 15%; gap: 1px; overflow: hidden">
+			
+			<div class="s_mainmenu2026"><a class="s_clickable_linkblock" href="/home.php?l=it"></a>
+			<img src="/shared_files/layout/logo_juzaphoto_menu.png" style="max-width:100%; margin-bottom:10px"  alt="JuzaPhoto"><br>HOME E NEWS</div>
+			
+			<div class="s_mainmenu2026"><a class="s_clickable_linkblock" href="/gallerie.php?l=it"></a>
+			<span style="font-size:26px">Gallerie</span><br><br>3,058,751 FOTO E 16 GALLERIE</div>
+			
+			<div class="s_mainmenu2026">
+			<a class="s_clickable_linkblock" href="/forum.php?l=it"></a><span style="font-size:26px">Forum</span><br><br>FORUM DI DISCUSSIONE</div>
+			
+			<div class="s_mainmenu2026">
+			<a class="s_clickable_linkblock" href="/recensione.php?l=it"></a><span style="font-size:26px">Recensioni</span><br><br>FOTOCAMERE, OBIETTIVI E ACCESSORI</div>
+			
+			<div class="s_mainmenu2026">
+			<a class="s_clickable_linkblock" href="/mercatino.php?l=it"></a><span style="font-size:21px">Mercatino</span><br><br>MERCATINO DELL'USATO</div>
+			
+			<div class="s_mainmenu2026">
+			<a class="s_clickable_linkblock" href="/plaza.php?l=it"></a><span style="font-size:21px">Luoghi e Altro</span><br><br>ARTICOLI, #TAG E ALTRO</div>
+			
+			</div></nav><br><div style="vertical-align:middle; margin-left:10px; margin-right:5px; height:36px; display: inline-grid; grid-template-columns: max-content max-content; gap: 1px; 
+			overflow: hidden; border-radius:10px; margin-bottom:8px;"> 
+			
+			<div class="s_user_bar" style="background-color: #74b5e7; ">
+			<a href="#" style="color:#FFFFFF" onclick="toggle_visibility('loginbox'); return false"><b>Login</b>&nbsp;
+			<img src="/shared_files/layout/logout_icon2026.png" style="width:12px; height:12px; margin-bottom:3px" ></a></div>
+			
+			<div class="s_user_bar" style="background-color:green;">
+			<a href="/join.php?l=it"><b><span style="color:white">Iscriviti a JuzaPhoto!</span></b></a></div>
+			
+			</div><div class="s_main_button_bar" >
+		<a href="javascript:location.reload(true)" onclick="Set_Cookie( 'juzaphoto', 'white', '180', '/', '', '' )">
+		<span style="height: 24px; background-color:#FFFFFF; border-style:solid; border-width:1px; border-color: #CBCBCB; 
+		font-size:18px; color: #000000; padding-top:0px; padding-bottom:2px; padding-left:8px; padding-right:8px"><b>A</b></span></a> 
+		
+		&nbsp;&nbsp;<a href="javascript:location.reload(true)" onclick="Set_Cookie( 'juzaphoto', 'black', '180', '/', '', '' )">
+		<span style="height: 24px; background-color:#000000; border-style:solid; border-width:1px; border-color: #CBCBCB; font-size:18px; color: #FFFFFF; 
+		padding-top:0px; padding-bottom:2px; padding-left:8px; padding-right:8px"><b>A</b></span></a> 
+		
+		&nbsp;&nbsp;<a href="article.php?l=it&amp;article=faq"><span style="height: 24px; background-color:#3754AA; border-style:solid; border-width:1px; 
+		border-color: #8BA2E6; font-size:16px; color: #FFFFFF; padding:2px; padding-left:10px; padding-right:10px"><b>?</b> AIUTO</span></a>
+		
+		&nbsp;&nbsp;<a href="search.php?l=it"><span style="width: 116px; height: 24px; background-color:#5B9B4F; border-style:solid; border-width:1px; 
+		border-color: #B8DEB1; font-size:16px; color: #FFFFFF; padding:2px; padding-left:10px; padding-right:10px">RICERCA</span></a>&nbsp;&nbsp;<div id="facebook" style="display:inline-block; max-width:97px; overflow: hidden">
+			<div class="fb-share-button" data-layout="button_count"></div></div></div><div style="width:98%; margin-left: auto; margin-right: auto; font-size:13px;"><div id="loginbox" class="s_newsbox" style="padding:20px; border-radius:12px; width:580px; min-height:120px; display:none; margin-top:20px"><br>
+		<form name="modulologin" action="join.php?l=it&amp;o=logged" method="post"> Nome Utente <b>o</b> e-mail : 
+		<input type="text" name="form_username" size="50" maxlength="100" >
+		<br><br>Password : <input type="password" name="form_psw" size="60" maxlength="100" ><br><br><input class="s_btn_blue" type="submit" value="Login" ></form>
+		<br><br>Hai dimenticato password o nome utente? <a href="join.php?l=it&amp;o=nuovapsw">Clicca qui per recuperare i dati!</a><br></div><br><h1>Fotocamere Sony : Caratteristiche e Opinioni</h1><br><div class="s_breadcumbs" ><ol itemscope itemtype="https://schema.org/BreadcrumbList" style="display:inline-block; margin:0px; padding:0px"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it"><span itemprop="name">Recensioni</span></a><meta itemprop="position" content="1" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;page=indexfotocamere"><span itemprop="name">Fotocamere</span></a><meta itemprop="position" content="2" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;page=fotocamere_sony"><span itemprop="name">Fotocamere Sony</span></a><meta itemprop="position" content="3" /></li></ol></div><br><br>Recensioni, opinioni, caratteristiche tecniche e foto di esempio di tutte le fotocamere  Sony. Potete inviare le vostre opinioni, dare un voto alle fotocamere che avete utilizzato, confrontare le caratteristiche dei vari modelli e leggere le recensioni!<br><br><br>
+	
+	<div class="s_productgrid5"><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_rx10v" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony RX10 V</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_rx10v_s.jpg" alt="Sony RX10 V" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>8.6</b> - 1 opinione</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">1&quot;, 20 MP, 2499 &euro; (2026)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a7r_vi" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A7r VI</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a7r_vi_s.jpg" alt="Sony A7r VI" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>8.8</b> - 8 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 66 MP, 5100 &euro; (2026)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a7v" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A7 V</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a7v_s.jpg" alt="Sony A7 V" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.4</b> - 10 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 33 MP, 3000 &euro; (2025)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_rx1r_iii" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony RX1R III</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_rx1r_iii_s.jpg" alt="Sony RX1R III" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>8.9</b> - 1 opinione</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 60 MP, 5391 &euro; (2025)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a9iii" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A9 III</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a9iii_s.jpg" alt="Sony A9 III" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.8</b> - 8 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 24 MP, 7000 &euro; (2024)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_zv-e10ii" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony ZV-E10 II</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_zv-e10ii_s.jpg" alt="Sony ZV-E10 II" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.0</b> - 1 opinione</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">APS-C, 26 MP, 1001 &euro; (2024)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a1ii" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A1 II</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a1ii_s.jpg" alt="Sony A1 II" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.8</b> - 6 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 50 MP, 7000 &euro; (2024)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a7c_ii" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A7C II</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a7c_ii_s.jpg" alt="Sony A7C II" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.6</b> - 11 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 33 MP, 1999 &euro; (2023)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a7c_r" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A7C R</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a7c_r_s.jpg" alt="Sony A7C R" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.4</b> - 3 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 60 MP, 2252 &euro; (2023)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a6700" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A6700</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a6700_s.jpg" alt="Sony A6700" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.3</b> - 14 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">APS-C, 26 MP, 1250 &euro; (2023)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_zv1_ii" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony ZV-1 II</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_zv1_ii_s.jpg" alt="Sony ZV-1 II" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>3.0</b> - 0 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">1&quot;, 20 MP, 614 &euro; (2023)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_zv_e1" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony ZV-E1</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_zv_e1_s.jpg" alt="Sony ZV-E1" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>8.3</b> - 0 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 12 MP, 2157 &euro; (2023)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a7r_v" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A7r V</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a7r_v_s.jpg" alt="Sony A7r V" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.5</b> - 20 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 60 MP, 2652 &euro; (2022)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a7iv" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A7 IV</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a7iv_s.jpg" alt="Sony A7 IV" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.3</b> - 34 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 33 MP, 1989 &euro; (2021)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_zv-e10" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony ZV-E10</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_zv-e10_s.jpg" alt="Sony ZV-E10" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>8.9</b> - 4 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">APS-C, 24 MP, 599 &euro; (2021)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a1" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A1</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a1_s.jpg" alt="Sony A1" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.1</b> - 18 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 50 MP, 7000 &euro; (2021)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a7s_iii" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A7s III</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a7s_iii_s.jpg" alt="Sony A7s III" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.5</b> - 4 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 12 MP, 4200 &euro; (2020)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_rx100_vii" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony RX100 VII</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_rx100_vii_s.jpg" alt="Sony RX100 VII" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.1</b> - 5 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">1&quot;, 20 MP, 1005 &euro; (2019)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a7r_iv" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A7r IV</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a7r_iv_s.jpg" alt="Sony A7r IV" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.1</b> - 29 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 60 MP, 2749 &euro; (2019)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a6400" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A6400</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a6400_s.jpg" alt="Sony A6400" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.4</b> - 19 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">APS-C, 24 MP, 791 &euro; (2019)</span></div></div><div class="s_boxino_prodotto"><a href="recensione.php?l=it&amp;t=sony_a7iii" class="s_clickable_linkblock"></a><div style="padding:5px; color:#000000;"><b>Sony A7 III</b></div>
+		<img style="max-width:100%" src="shared_files/recensioni/sony_a7iii_s.jpg" alt="Sony A7 III" 
+		onerror="this.onerror=null;this.src='shared_files/layout/no_image.jpg';" ><div style="color:#000000; padding:2px; text-align:left;"><span style="opacity:0.5; font-size:13px"><b>9.4</b> - 80 opinioni</span></div><div style="color:#000000; padding:2px; text-align:left;"><span style="font-size:12px">FF, 24 MP, 1306 &euro; (2018)</span></div></div></div><br><br><h2>Fotocamere fuori produzione</h2><a href="recensione.php?l=it&amp;t=sony_a7c"><b>Sony A7C</b></a> <span style="opacity:0.7">(2020)</span><br><br><a href="recensione.php?l=it&amp;t=sony_zv1"><b>Sony ZV1</b></a> <span style="opacity:0.7">(2020)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx0_ii"><b>Sony RX0 II</b></a> <span style="opacity:0.7">(2019)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_10plus"><b>Sony Xperia 10 Plus</b></a> <span style="opacity:0.7">(2019)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_10"><b>Sony Xperia 10</b></a> <span style="opacity:0.7">(2019)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_l3"><b>Sony Xperia L3</b></a> <span style="opacity:0.7">(2019)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a6600"><b>Sony A6600</b></a> <span style="opacity:0.7">(2019)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a6100"><b>Sony A6100</b></a> <span style="opacity:0.7">(2019)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a9_ii"><b>Sony A9 II</b></a> <span style="opacity:0.7">(2019)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx100_va"><b>Sony RX100 VA</b></a> <span style="opacity:0.7">(2018)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx100_vi"><b>Sony RX100 VI</b></a> <span style="opacity:0.7">(2018)</span><br><br><a href="recensione.php?l=it&amp;t=sony_hx99"><b>Sony HX99</b></a> <span style="opacity:0.7">(2018)</span><br><br><a href="recensione.php?l=it&amp;t=sony_hx95"><b>Sony HX95</b></a> <span style="opacity:0.7">(2018)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_xz2"><b>Sony Xperia XZ2</b></a> <span style="opacity:0.7">(2018)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_xz3"><b>Sony Xperia XZ3</b></a> <span style="opacity:0.7">(2018)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_xz2premium"><b>Sony Xperia XZ2 Premium</b></a> <span style="opacity:0.7">(2018)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_xz2compact"><b>Sony Xperia XZ2 Compact</b></a> <span style="opacity:0.7">(2018)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_xa2ultra"><b>Sony Xperia XA2 Ultra</b></a> <span style="opacity:0.7">(2018)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_xa2"><b>Sony Xperia XA2</b></a> <span style="opacity:0.7">(2018)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_l2"><b>Sony Xperia L2</b></a> <span style="opacity:0.7">(2018)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a9"><b>Sony A9</b></a> <span style="opacity:0.7">(2017)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xa1"><b>Sony XA1</b></a> <span style="opacity:0.7">(2017)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xa1_ultra"><b>Sony XA1 Ultra</b></a> <span style="opacity:0.7">(2017)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_xzs"><b>Sony Xperia XZs</b></a> <span style="opacity:0.7">(2017)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xz_premium"><b>Sony Xperia XZ Premium</b></a> <span style="opacity:0.7">(2017)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx0"><b>Sony RX0</b></a> <span style="opacity:0.7">(2017)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_xz1"><b>Sony Xperia XZ1</b></a> <span style="opacity:0.7">(2017)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_xz1_compact"><b>Sony Xperia XZ1 Compact</b></a> <span style="opacity:0.7">(2017)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_xa1_plus"><b>Sony Xperia XA1 Plus</b></a> <span style="opacity:0.7">(2017)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_l1"><b>Sony Xperia L1</b></a> <span style="opacity:0.7">(2017)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx10iv"><b>Sony RX10 Mark IV</b></a> <span style="opacity:0.7">(2017)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a7r_iii"><b>Sony A7r III</b></a> <span style="opacity:0.7">(2017)</span><br><br><a href="recensione.php?l=it&amp;t=sony_hx80"><b>Sony HX80</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_xa"><b>Sony Xperia XA</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_x"><b>Sony Xperia X</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_x_performance"><b>Sony Xperia X Performance</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a6300"><b>Sony A6300</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a68"><b>Sony A68</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx10iii"><b>Sony RX10 III</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_xz"><b>Sony Xperia XZ</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_x_compact"><b>Sony Xperia X Compact</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_e5"><b>Sony Xperia E5</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_hx350"><b>Sony HX350</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx100_v"><b>Sony RX100 V</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a6500"><b>Sony A6500</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a99ii"><b>Sony A99 II</b></a> <span style="opacity:0.7">(2016)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_c4"><b>Sony Xperia C4</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_z3plus_z4"><b>Sony Xperia Z3+ / Z4</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx10_ii"><b>Sony RX10 II</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a7r_ii"><b>Sony A7r II</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_hx90v"><b>Sony HX90V</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx100_iv"><b>Sony RX100 IV</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_wx500"><b>Sony WX500</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_e4"><b>Sony Xperia E4 / E4 Dual</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_m4aqua"><b>Sony Xperia M4 Aqua</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx1r_ii"><b>Sony RX1R II</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_z5"><b>Sony Xperia Z5</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_z5compact"><b>Sony Xperia Z5 Compact</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_z5premium"><b>Sony Xperia Z5 Premium</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a7s_ii"><b>Sony A7s II</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_m5"><b>Sony Xperia M5</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_c5ultra"><b>Sony Xperia C5 Ultra</b></a> <span style="opacity:0.7">(2015)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a77ii"><b>Sony A77 II</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_e1"><b>Sony Xperia E1</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_t2ultra"><b>Sony Xperia T2 Ultra</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_qx30"><b>Sony QX30</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_qx1"><b>Sony QX1</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a5100"><b>Sony A5100</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_z2a"><b>Sony Xperia Z2a</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_c3"><b>Sony Xperia C3</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_t3"><b>Sony Xperia T3</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx100iii"><b>Sony RX100 III</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_z1compact"><b>Sony Xperia Z1 Compact</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_m2"><b>Sony Xperia M2 Aqua</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_e3"><b>Sony Xperia E3</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_wx350"><b>Sony WX350</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_hx400v"><b>Sony HX400V</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_h400"><b>Sony H400</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_h300"><b>Sony H300</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_z2"><b>Sony Xperia Z2</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a7ii"><b>Sony A7 II</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_z3compact"><b>Sony Xperia Z3 Compact</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a7s"><b>Sony A7s</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_z3"><b>Sony Xperia Z3</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a6000"><b>Sony A6000</b></a> <span style="opacity:0.7">(2014)</span><br><br><a href="recensione.php?l=it&amp;t=sony_slt_a58"><b>Sony SLT A58</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a7r"><b>Sony A7r</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a7"><b>Sony A7</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_qx100"><b>Sony QX100</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_z1"><b>Sony Xperia Z1</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_nex5t"><b>Sony NEX 5T</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a3000"><b>Sony A3000</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx100ii"><b>Sony RX100 II</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx1r"><b>Sony RX1R</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_hx50v"><b>Sony HX50V</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_dsc-hx300"><b>Sony HX300</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_z"><b>Sony Xperia Z</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_nex_3n"><b>Sony NEX 3N</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx10"><b>Sony RX10</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_z_ultra"><b>Sony Xperia Z Ultra</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_m"><b>Sony Xperia M</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_zr"><b>Sony Xperia ZR</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_l"><b>Sony Xperia L</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_zl"><b>Sony Xperia ZL</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_sp"><b>Sony Xperia SP</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_c"><b>Sony Xperia C</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_qx10"><b>Sony QX10</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a5000"><b>Sony A5000</b></a> <span style="opacity:0.7">(2013)</span><br><br><a href="recensione.php?l=it&amp;t=sony_slt_a99"><b>Sony SLT-A99</b></a> <span style="opacity:0.7">(2012)</span><br><br><a href="recensione.php?l=it&amp;t=sony_nex_5r"><b>Sony NEX-5R</b></a> <span style="opacity:0.7">(2012)</span><br><br><a href="recensione.php?l=it&amp;t=sony_nex_6"><b>Sony NEX-6</b></a> <span style="opacity:0.7">(2012)</span><br><br><a href="recensione.php?l=it&amp;t=sony_nex_f3"><b>Sony NEX F3</b></a> <span style="opacity:0.7">(2012)</span><br><br><a href="recensione.php?l=it&amp;t=sony_slt_a37"><b>Sony SLT-A37</b></a> <span style="opacity:0.7">(2012)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx100"><b>Sony RX100</b></a> <span style="opacity:0.7">(2012)</span><br><br><a href="recensione.php?l=it&amp;t=sony_rx1"><b>Sony RX1</b></a> <span style="opacity:0.7">(2012)</span><br><br><a href="recensione.php?l=it&amp;t=sony_xperia_s"><b>Sony Xperia S</b></a> <span style="opacity:0.7">(2012)</span><br><br><a href="recensione.php?l=it&amp;t=sony_dsc_h90"><b>Sony DSC-H90</b></a> <span style="opacity:0.7">(2012)</span><br><br><a href="recensione.php?l=it&amp;t=sony_nex_vg20"><b>Sony NEX VG20</b></a> <span style="opacity:0.7">(2012)</span><br><br><a href="recensione.php?l=it&amp;t=sony_hx20v"><b>Sony HX20V</b></a> <span style="opacity:0.7">(2012)</span><br><br><a href="recensione.php?l=it&amp;t=sony_slt_a65"><b>Sony SLT-A65</b></a> <span style="opacity:0.7">(2011)</span><br><br><a href="recensione.php?l=it&amp;t=sony_nex_5n"><b>Sony NEX-5N</b></a> <span style="opacity:0.7">(2011)</span><br><br><a href="recensione.php?l=it&amp;t=sony_slt_a57"><b>Sony SLT A57</b></a> <span style="opacity:0.7">(2011)</span><br><br><a href="recensione.php?l=it&amp;t=sony_nex_7"><b>Sony NEX-7</b></a> <span style="opacity:0.7">(2011)</span><br><br><a href="recensione.php?l=it&amp;t=sony_slt_a35"><b>Sony SLT A35</b></a> <span style="opacity:0.7">(2011)</span><br><br><a href="recensione.php?l=it&amp;t=sony_w210"><b>Sony W210</b></a> <span style="opacity:0.7">(2011)</span><br><br><a href="recensione.php?l=it&amp;t=sony_nex_c3"><b>Sony NEX C3</b></a> <span style="opacity:0.7">(2011)</span><br><br><a href="recensione.php?l=it&amp;t=sony_slt_a77"><b>Sony SLT-A77</b></a> <span style="opacity:0.7">(2011)</span><br><br><a href="recensione.php?l=it&amp;t=sony_nex3"><b>Sony NEX 3</b></a> <span style="opacity:0.7">(2010)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a450"><b>Sony A450</b></a> <span style="opacity:0.7">(2010)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a290"><b>Sony A290</b></a> <span style="opacity:0.7">(2010)</span><br><br><a href="recensione.php?l=it&amp;t=sony_w310"><b>Sony DSC-W310</b></a> <span style="opacity:0.7">(2010)</span><br><br><a href="recensione.php?l=it&amp;t=sony_nex5"><b>Sony NEX 5</b></a> <span style="opacity:0.7">(2010)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a390"><b>Sony A390</b></a> <span style="opacity:0.7">(2010)</span><br><br><a href="recensione.php?l=it&amp;t=sony_ericsson_x10mini"><b>Sony Ericsson Xperia X10 mini pro</b></a> <span style="opacity:0.7">(2010)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a560"><b>Sony A560</b></a> <span style="opacity:0.7">(2010)</span><br><br><a href="recensione.php?l=it&amp;t=sony_slt_a33"><b>Sony SLT A33</b></a> <span style="opacity:0.7">(2010)</span><br><br><a href="recensione.php?l=it&amp;t=sony_slt_a55"><b>Sony SLT A55</b></a> <span style="opacity:0.7">(2010)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a580"><b>Sony A580</b></a> <span style="opacity:0.7">(2010)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a550"><b>Sony A550</b></a> <span style="opacity:0.7">(2009)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a850"><b>Sony A850</b></a> <span style="opacity:0.7">(2009)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a500"><b>Sony A500</b></a> <span style="opacity:0.7">(2009)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a380"><b>Sony A380</b></a> <span style="opacity:0.7">(2009)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a230"><b>Sony A230</b></a> <span style="opacity:0.7">(2009)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a330"><b>Sony A330</b></a> <span style="opacity:0.7">(2009)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a200"><b>Sony A200</b></a> <span style="opacity:0.7">(2008)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a350"><b>Sony A350</b></a> <span style="opacity:0.7">(2008)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a300"><b>Sony A300</b></a> <span style="opacity:0.7">(2008)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a900"><b>Sony A900</b></a> <span style="opacity:0.7">(2008)</span><br><br><a href="recensione.php?l=it&amp;t=sony_dsc-h9"><b>Sony Cyber-shot DSC-H9</b></a> <span style="opacity:0.7">(2007)</span><br><br><a href="recensione.php?l=it&amp;t=sony_dsc-h3"><b>Sony Cyber-shot DSC-H3</b></a> <span style="opacity:0.7">(2007)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a700"><b>Sony A700</b></a> <span style="opacity:0.7">(2007)</span><br><br><a href="recensione.php?l=it&amp;t=sony_a100"><b>Sony A100</b></a> <span style="opacity:0.7">(2006)</span><br><br><a href="recensione.php?l=it&amp;t=sony_dsc-h5"><b>Sony Cyber-shot DSC-H5</b></a> <span style="opacity:0.7">(2006)</span><br><br><a href="recensione.php?l=it&amp;t=sony_dsc-w7"><b>Sony Cyber-shot DSC-W7</b></a> <span style="opacity:0.7">(2005)</span><br><br><a href="recensione.php?l=it&amp;t=sony_dsc_r1"><b>Sony Cyber-shot DSC-R1</b></a> <span style="opacity:0.7">(2005)</span><br><br><a href="recensione.php?l=it&amp;t=sony_dsc-p93"><b>Sony Cyber-shot DSC-P93</b></a> <span style="opacity:0.7">(2004)</span><br><br><a href="recensione.php?l=it&amp;t=sony_dsc-p10"><b>Sony Cyber-shot DSC-P10</b></a> <span style="opacity:0.7">(2003)</span><br><br><a href="recensione.php?l=it&amp;t=sony_dsc-f828"><b>Sony Cyber-shot DSC-F828</b></a> <span style="opacity:0.7">(2003)</span><br><br><a href="recensione.php?l=it&amp;t=sony_f707"><b>Sony Cyber-shot DSC-F707</b></a> <span style="opacity:0.7">(2001)</span><br><br><br><br><br><div class="s_breadcumbs" ><ol itemscope itemtype="https://schema.org/BreadcrumbList" style="display:inline-block; margin:0px; padding:0px"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it"><span itemprop="name">Recensioni</span></a><meta itemprop="position" content="1" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;page=indexfotocamere"><span itemprop="name">Fotocamere</span></a><meta itemprop="position" content="2" /></li> &raquo; <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:inline-block"><a itemtype="https://schema.org/Thing" itemprop="item" href="recensione.php?l=it&amp;page=fotocamere_sony"><span itemprop="name">Fotocamere Sony</span></a><meta itemprop="position" content="3" /></li></ol></div><br><br><br></div><a class="s_newsbox" style="margin-top:-12px; min-height:0px; padding:3px; padding-right:10px; border-radius:0px; border-top-left-radius:10px; 
+		float:right; font-size:24px;" href="#top">&nbsp;&Hat;</a></div><br>
+	
+	<div style="text-align:center;"><div class="style_firma" style="display: inline-block; position:relative; top:4px; font-size:12px; font-style:normal"><img src="shared_files/layout/i_info.png" style="width:15px"> <span style="font-size:14px;">JuzaPhoto contiene link affiliati Amazon ed Ebay e riceve una commissione in caso di acquisto attraverso link affiliati.</span><br><br><a onclick="Set_Cookie( 'juzaphotomobile', 'mobile', '30', '/', '', '' );" href="home.php?l=it">Versione per smartphone</a> - 
+	<b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="751f000f14351f000f14051d1a011a5b161a18">[email&#160;protected]</a></b> - <a target="_blank" href="article.php?l=it&amp;article=terms_service_privacy">Termini di utilizzo e Privacy</a> - 
+	<a href="myprofile.php?l=it&pg=cookie">Preferenze Cookie</a> - P. IVA 01501900334 - REA 167997- PEC <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="89e3fcf3e8c9f9eceaa7e3fcf3e8f9e1e6fde6a7eae6e4">[email&#160;protected]</a><br><br><a href="https://www.juzaphoto.com">www.juzaphoto.com</a> - <a href="https://www.autoelettrica101.it" target="_blank" >www.autoelettrica101.it</a> </div><br><p class="style_firma" style="font-size:12px; letter-spacing: 4px; font-style:normal">Possa la Bellezza Essere Ovunque Attorno a Me</p><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+document.addEventListener('click', function (e) {
+
+    var btn = e.target.closest('.btn-like, .btn-unlike');
+    if (!btn) return;
+
+    e.preventDefault();
+
+    var wrapper = btn.closest('.like-wrapper');
+    if (!wrapper) return;
+
+    var topic  = wrapper.getAttribute('data-topic');
+    var isLike = btn.classList.contains('btn-like');
+    var action = isLike ? 'like' : 'unlike';
+
+    AddLike(topic, action);
+
+    wrapper.querySelector('.btn-like').style.display   = isLike ? 'none' : 'inline';
+    wrapper.querySelector('.btn-unlike').style.display = isLike ? 'inline' : 'none';
+});
+</script></div><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67f72297d174c70',t:'MTc5NjkzOTIyNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67f72297d174c70',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

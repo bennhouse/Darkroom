@@ -1,0 +1,105 @@
+import AppKit
+import DarkroomCore
+import SwiftUI
+
+@main
+struct DarkroomApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    @ObservedObject private var model = AppModel.shared
+
+    var body: some Scene {
+        Window("Darkroom", id: "main") {
+            RootView()
+                .scrollIndicators(.never)
+                // Studio Matte: always dark, never the system blue, no focus ring.
+                .preferredColorScheme(.dark)
+                .tint(.white)
+                .focusEffectDisabled()
+        }
+        .defaultSize(width: 1320, height: 880)
+        .windowStyle(.hiddenTitleBar)
+        .commands {
+            CommandGroup(replacing: .newItem) {
+                Menu("Nuovo nell'archivio") {
+                    ForEach(EntryKind.allCases, id: \.self) { k in
+                        Button(k.singular) { model.newEntry(k) }
+                    }
+                }
+                Button("Aggiungi attrezzatura…") { model.section = .gear; model.showAddGear = true }
+                    .keyboardShortcut("n", modifiers: [.command, .shift])
+            }
+            CommandMenu("Vai") {
+                ForEach(Section.allCases) { s in
+                    Button(s.title) { model.section = s }.keyboardShortcut(s.key, modifiers: .command)
+                }
+                Divider()
+                Button("Cerca nel mercato") { model.section = .market; MarketModel.shared.focusSearch = true }
+                    .keyboardShortcut("f", modifiers: [.command, .shift])
+            }
+            CommandGroup(replacing: .help) {}
+        }
+
+        Settings {
+            SettingsView()
+                .preferredColorScheme(.dark)
+                .tint(.white)
+                .focusEffectDisabled()
+        }
+    }
+}
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        MainActor.assumeIsolated {
+            NSApp.appearance = NSAppearance(named: .darkAqua)
+            Snapshots.startIfRequested()
+            DevHooks.start()
+        }
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        MainActor.assumeIsolated { AppModel.shared.saveNow() }
+    }
+}
+
+/// Development aid (with DARKROOM_SNAPSHOT): DARKROOM_SECTION=home|gear|archive|market opens a
+/// section, DARKROOM_SEARCH=<query> runs a market search, DARKROOM_ADD=1 opens the gear picker.
+@MainActor
+enum DevHooks {
+    static func start() {
+        let env = ProcessInfo.processInfo.environment
+        guard env["DARKROOM_SNAPSHOT"] != nil else { return }
+        if let s = env["DARKROOM_SECTION"].flatMap(Section.init(rawValue:)) { AppModel.shared.section = s }
+        if let q = env["DARKROOM_SEARCH"] { AppModel.shared.search(q) }
+        if let t = env["DARKROOM_TYPE"] {
+            // Types into the market's search box without running it (completion and list).
+            AppModel.shared.section = .market
+            Task { try? await Task.sleep(for: .seconds(2)); MarketModel.shared.focusSearch = true; MarketModel.shared.query = t }
+        }
+        if env["DARKROOM_ADD"] == "1" { AppModel.shared.showAddGear = true }
+        if let i = env["DARKROOM_ENTRY"].flatMap(Int.init), AppModel.shared.library.entries.indices.contains(i) {
+            AppModel.shared.selectedEntry = AppModel.shared.library.entries[i].id
+        }
+        if env["DARKROOM_HEIGHT"] != nil || env["DARKROOM_WIDTH"] != nil {
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(1))
+                if let w = NSApp.windows.first(where: { $0.isVisible }) {
+                    let h = env["DARKROOM_HEIGHT"].flatMap(Double.init) ?? w.frame.height
+                    let wd = env["DARKROOM_WIDTH"].flatMap(Double.init) ?? w.frame.width
+                    w.setFrame(NSRect(x: w.frame.minX, y: w.frame.maxY - h, width: wd, height: h), display: true)
+                }
+            }
+        }
+        if env["DARKROOM_SETTINGS"] == "1" {
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(1))
+                NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+            }
+        }
+        if let i = env["DARKROOM_GEAR"].flatMap(Int.init), AppModel.shared.library.gear.indices.contains(i) {
+            AppModel.shared.selectedGear = AppModel.shared.library.gear[i].id
+        }
+    }
+}
