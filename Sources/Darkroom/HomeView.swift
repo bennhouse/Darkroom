@@ -141,19 +141,36 @@ struct HomeView: View {
 
     private var lenses: some View {
         VStack(alignment: .leading, spacing: 18) {
-            HStack(alignment: .firstTextBaseline) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
                 GroupLabel(text: "Corredo")
+                // A small text button by the title, not a tile among the lenses.
+                Button { model.section = .gear; model.showAddGear = true } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "plus").font(.system(size: 10, weight: .semibold))
+                        Text("Aggiungi")
+                    }
+                    .font(.system(size: TypeScale.small, weight: .medium))
+                }
+                .buttonStyle(.textual)
+                .help("Aggiungi un obiettivo o un corpo (⇧⌘N)")
                 Spacer()
                 kitTotals
             }
-            ScrollView(.horizontal) {
-                HStack(alignment: .top, spacing: 36) {
-                    ForEach(lensItems) { g in LensTile(item: g, sheet: model.sheet(for: g)) }
-                    AddTile()
+            if lensItems.isEmpty {
+                Text("Nessun obiettivo ancora: aggiungi quelli che usi con il corpo principale.")
+                    .font(.system(size: TypeScale.body)).foregroundStyle(Color.quiet)
+                    .padding(.vertical, 8)
+            } else {
+                ScrollView(.horizontal) {
+                    HStack(alignment: .top, spacing: 36) {
+                        ForEach(lensItems) { g in LensTile(item: g, sheet: model.sheet(for: g)) }
+                    }
+                    // Room for a photo that grows under the pointer.
+                    .padding(.vertical, 8)
                 }
-                .padding(.bottom, 4)
+                .scrollIndicators(.never)
+                .padding(.vertical, -8)
             }
-            .scrollIndicators(.never)
         }
         .padding(.horizontal, 56)
         .padding(.vertical, 28)
@@ -291,6 +308,9 @@ struct LensTile: View {
                     }
                 }
                 .frame(width: 220, height: 150)
+                // Under the pointer the photo comes a little closer, smoothly.
+                .scaleEffect(hover && !Motion.reduceMotion ? 1.06 : 1)
+                .animation(.timingCurve(0.3, 0, 0.2, 1, duration: 0.35), value: hover)
                 Text(item.name)
                     .font(.system(size: TypeScale.body, weight: .medium))
                     .foregroundStyle(hover ? Color.white : Color.strong)
@@ -329,25 +349,6 @@ struct LensTile: View {
         if let d = s.value("Diametro filtri") { parts.append("filtri \(d) mm") }
         if let p = s.price { parts.append("nuovo \(Fmt.euro(p))") }
         return parts.joined(separator: "  ·  ")
-    }
-}
-
-struct AddTile: View {
-    @State private var hover = false
-    var body: some View {
-        Button { AppModel.shared.section = .gear; AppModel.shared.showAddGear = true } label: {
-            VStack(spacing: 10) {
-                Image(systemName: "plus").font(.system(size: 18, weight: .light))
-                Text("Aggiungi").font(.system(size: 12, weight: .medium))
-            }
-            .foregroundStyle(hover ? Color.strong : Color.quiet)
-            .frame(width: 140, height: 150)
-            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.white.opacity(hover ? 0.05 : 0.03)))
-            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Color.line, lineWidth: 1))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .onHover { h in withAnimation(Motion.hover) { hover = h } }
     }
 }
 

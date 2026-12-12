@@ -8,7 +8,7 @@ L'app di riferimento per la fotografia, in stile Studio Matte. macOS 15+, SwiftP
 |---|---|
 | ![Attrezzatura](docs/2-gear.png) | ![Archivio](docs/3-archive.png) |
 
-Al primo avvio l'app parte con un corredo d'esempio (Nikon Z6 III, Z 24-120mm f/4 S, Z 50mm f/1.8 S) e un archivio scritto per quello: si modifica o si cancella. Gli screenshot mostrano questo contenuto.
+Al primo avvio l'app parte con un corredo d'esempio (Nikon Z6 III, Z 24-120mm f/4 S, Z 50mm f/1.8 S), che si modifica o si cancella, e un archivio vuoto.
 
 - **Home**: il corpo principale con la foto scontornata da JuzaPhoto, i dati chiave, gli obiettivi "sul tavolo" con i totali del corredo (peso, valore a nuovo, speso), la copertura focale con i buchi, poi le voci in evidenza, i desideri e le ultime voci modificate.
 - **Attrezzatura**: la scheda tecnica JuzaPhoto completa, il tuo esemplare (numero di serie, firmware, scatti, prezzo, data), le voci d'archivio collegate, le opinioni pro/contro, il mercatino Juza. Aggiunta dal catalogo JuzaPhoto (circa 3500 corpi e obiettivi) o a mano.

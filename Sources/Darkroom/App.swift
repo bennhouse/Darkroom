@@ -48,10 +48,45 @@ struct DarkroomApp: App {
     }
 }
 
+extension Notification.Name {
+    /// Opens the settings window (the top bar holds SwiftUI's openSettings action).
+    static let darkroomOpenSettings = Notification.Name("DarkroomOpenSettings")
+}
+
+/// A click outside a text field ends its editing, as people expect: no caret left blinking in a
+/// search box. Done on mouse up, after the click has reached its target, so a click on a row of
+/// a field's suggestion list still lands before the list goes away.
+@MainActor
+enum ClickAway {
+    private static var outside = false
+    static func install() {
+        NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .leftMouseUp]) { e in
+            guard let w = e.window, let editor = w.firstResponder as? NSTextView, editor.isFieldEditor else {
+                outside = false
+                return e
+            }
+            if e.type == .leftMouseDown {
+                let hit = w.contentView?.hitTest(e.locationInWindow)
+                var v = hit
+                var inField = false
+                while let x = v { if x is NSTextField || x is NSTextView { inField = true; break }; v = x.superview }
+                outside = !inField
+            } else if outside {
+                outside = false
+                DispatchQueue.main.async {
+                    if w.firstResponder === editor { w.makeFirstResponder(nil) }
+                }
+            }
+            return e
+        }
+    }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         MainActor.assumeIsolated {
             NSApp.appearance = NSAppearance(named: .darkAqua)
+            ClickAway.install()
             Snapshots.startIfRequested()
             DevHooks.start()
         }
@@ -112,7 +147,7 @@ enum DevHooks {
         if env["DARKROOM_SETTINGS"] == "1" {
             Task { @MainActor in
                 try? await Task.sleep(for: .seconds(1))
-                NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+                NotificationCenter.default.post(name: .darkroomOpenSettings, object: nil)
             }
         }
         if let i = env["DARKROOM_GEAR"].flatMap(Int.init), AppModel.shared.library.gear.indices.contains(i) {

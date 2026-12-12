@@ -197,7 +197,11 @@ struct SearchHeader: View {
 
     private var sourceToggles: some View {
         HStack(spacing: 4) {
-            ForEach(MarketModel.order, id: \.self) { s in
+            Button { market.hideShops.toggle() } label: { Chip(text: "Negozi", active: !market.hideShops) }
+                .buttonStyle(.plain)
+                .opacity(market.hideShops ? 0.55 : 1)
+                .help(market.hideShops ? "Mostra MPB, RCE Foto e i venditori professionali" : "Nascondi MPB, RCE Foto e i venditori professionali")
+            ForEach(MarketModel.siteChips, id: \.self) { s in
                 let off = market.hidden.contains(s)
                 Button {
                     if off { market.hidden.remove(s) } else { market.hidden.insert(s) }
@@ -672,23 +676,9 @@ struct MarketResults: View {
     @ObservedObject private var market = MarketModel.shared
 
     var body: some View {
-        let shops = market.visibleShops
-        let used = market.juzaUsed
         let list = market.visible
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                if !shops.isEmpty {
-                    VStack(alignment: .leading, spacing: 6) {
-                        GroupLabel(text: "Negozi")
-                        ForEach(Array(shops.enumerated()), id: \.element.id) { i, o in ShopRow(offer: o, striped: i % 2 == 1) }
-                    }
-                }
-                if !used.isEmpty {
-                    VStack(alignment: .leading, spacing: 6) {
-                        GroupLabel(text: "Mercatino JuzaPhoto")
-                        ForEach(Array(used.enumerated()), id: \.offset) { i, u in JuzaUsedRow(item: u, striped: i % 2 == 1) }
-                    }
-                }
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 12) {
                         let shopsCount = list.filter { $0.isBusiness == true }.count
@@ -701,7 +691,7 @@ struct MarketResults: View {
                         MattePopup(selection: $market.sort, options: MarketSort.allCases.map { ($0, $0.title) })
                     }
                     if list.isEmpty {
-                        Text(market.running ? "Cerco su Subito, Vinted ed eBay…" : "Nessun annuncio privato con questi filtri.")
+                        Text(market.running ? "Cerco su JuzaPhoto, nei negozi, su Subito, Vinted ed eBay…" : "Nessun annuncio con questi filtri.")
                             .font(.system(size: TypeScale.body)).foregroundStyle(Color.quiet)
                             .padding(.vertical, 30)
                             .frame(maxWidth: .infinity)
@@ -714,65 +704,6 @@ struct MarketResults: View {
             }
             .padding(.horizontal, 28)
             .padding(.vertical, 22)
-        }
-    }
-}
-
-struct ShopRow: View {
-    let offer: ShopOffer
-    var striped = false
-
-    var body: some View {
-        HoverRow(action: { openURL(offer.url) }) {
-            HStack(spacing: 14) {
-                RemoteImage(url: offer.image, maxPixels: 200)
-                    .frame(width: 64, height: 46)
-                    .clipShape(RoundedRectangle(cornerRadius: 4))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(offer.name).font(.system(size: TypeScale.body, weight: .medium)).foregroundStyle(Color.strong).lineLimit(1)
-                    Text(detail).font(.system(size: TypeScale.small)).foregroundStyle(Color.quiet).lineLimit(1)
-                }
-                Spacer(minLength: 8)
-                Text(price).font(.system(size: TypeScale.panel, weight: .semibold)).monospacedDigit().foregroundStyle(Color.strong)
-                Text(offer.site.displayName).font(.system(size: TypeScale.small)).foregroundStyle(Color.soft).frame(width: 64, alignment: .trailing)
-            }
-            .padding(.horizontal, 10).padding(.vertical, 6)
-            .background(striped ? Color.stripe : .clear)
-        }
-        .contextMenu { Button("Copia link") { copyToPasteboard(offer.url.absoluteString) } }
-    }
-
-    private var detail: String {
-        var parts: [String] = []
-        if offer.isModel, let n = offer.count { parts.append(n == 1 ? "1 disponibile" : "\(n) disponibili") }
-        if let c = offer.condition { parts.append(c) }
-        if let s = offer.store { parts.append(s) }
-        if let w = offer.warranty { parts.append(w) }
-        return parts.joined(separator: " · ")
-    }
-
-    private var price: String {
-        guard let lo = offer.minPrice else { return "-" }
-        if let hi = offer.maxPrice, hi > lo { return "\(Fmt.euro(lo)) – \(Fmt.euro(hi))" }
-        return Fmt.euro(lo)
-    }
-}
-
-struct JuzaUsedRow: View {
-    let item: JuzaUsed
-    var striped = false
-
-    var body: some View {
-        HoverRow(action: { openURL(item.url) }) {
-            HStack(spacing: 14) {
-                RemoteImage(url: item.image, maxPixels: 200).frame(width: 64, height: 46).clipShape(RoundedRectangle(cornerRadius: 4))
-                Text(item.seller).font(.system(size: TypeScale.body)).foregroundStyle(Color.strong).lineLimit(1)
-                Spacer()
-                Text(Fmt.euro(item.price)).font(.system(size: TypeScale.panel, weight: .semibold)).monospacedDigit().foregroundStyle(Color.strong)
-                Text("JuzaPhoto").font(.system(size: TypeScale.small)).foregroundStyle(Color.soft).frame(width: 64, alignment: .trailing)
-            }
-            .padding(.horizontal, 10).padding(.vertical, 6)
-            .background(striped ? Color.stripe : .clear)
         }
     }
 }

@@ -32,6 +32,7 @@ struct TopBar: View {
     @ObservedObject private var model = AppModel.shared
     @State private var query = ""
     @FocusState private var searching: Bool
+    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         ZStack {
@@ -47,9 +48,12 @@ struct TopBar: View {
                 }
                 Spacer(minLength: 20)
                 quickSearch
+                // SwiftUI's own action: the old showSettingsWindow: selector does nothing on macOS 14 and later.
                 IconButton(symbol: "gearshape", label: "Impostazioni") {
-                    NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+                    NSApp.activate()
+                    openSettings()
                 }
+                .onReceive(NotificationCenter.default.publisher(for: .darkroomOpenSettings)) { _ in NSApp.activate(); openSettings() }
                 .padding(.leading, 6)
                 .padding(.trailing, 10)
             }

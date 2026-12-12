@@ -68,7 +68,7 @@ func selftest(_ dir: String) {
     } else { check(false, "mpb fixture has __NEXT_DATA__") }
 
     let lib = Seeds.library()
-    check(lib.gear.count == 3 && lib.entries.count > 10, "seeds: \(lib.gear.count) gear, \(lib.entries.count) entries")
+    check(lib.gear.count == 3 && lib.entries.isEmpty, "seeds: \(lib.gear.count) gear, empty archive")
     print(failures == 0 ? "\nall passed" : "\n\(failures) failed")
 }
 

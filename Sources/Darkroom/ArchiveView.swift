@@ -353,6 +353,8 @@ struct StepRow: View {
                     }
                 }
                 .frame(width: 15, height: 15)
+                // A fixed baseline: with the checkmark inside, the box would take the symbol's and drop.
+                .alignmentGuide(.firstTextBaseline) { $0[.bottom] }
                 .offset(y: 2)
             }
             .buttonStyle(.plain)

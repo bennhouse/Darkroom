@@ -45,6 +45,9 @@ struct CompletingField: NSViewRepresentable {
         }
         if focused, f.window != nil, f.currentEditor() == nil {
             DispatchQueue.main.async { f.window?.makeFirstResponder(f) }
+        } else if !focused, f.currentEditor() != nil {
+            // Esc or a click elsewhere: really leave the field, so the caret stops blinking.
+            DispatchQueue.main.async { if f.currentEditor() != nil { f.window?.makeFirstResponder(nil) } }
         }
     }
 

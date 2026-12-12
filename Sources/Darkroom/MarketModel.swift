@@ -62,9 +62,13 @@ final class MarketModel: ObservableObject {
     @Published var sort: MarketSort = .relevance
     @Published var cleanOnly = true
     @Published var hidden: Set<Site> = []
+    /// "Negozi" filter off: shop offers (MPB, RCE) and professional sellers left out of the listings.
+    @Published var hideShops = false
     @Published private(set) var recent: [String] = UserDefaults.standard.stringArray(forKey: "recentSearches") ?? []
 
     static let order: [Site] = [.juza, .mpb, .rce, .subito, .vinted, .ebay]
+    /// The site filters next to the search box; MPB and RCE go under the one "Negozi" filter.
+    static let siteChips: [Site] = [.juza, .subito, .vinted, .ebay]
 
     /// A search that names no single product ("tamron"): the products it could mean, to pick from.
     @Published private(set) var pick: [JuzaProduct]?
@@ -352,7 +356,9 @@ final class MarketModel: ObservableObject {
 
     /// The listings to show, with the filters and the order chosen.
     var visible: [Listing] {
-        var l = listings.filter { !hidden.contains($0.site) }
+        // JuzaPhoto's own market and the shops first: they name the exact product.
+        var l = juzaListings + shopListings + listings.filter { !hidden.contains($0.site) }
+        if hideShops { l = l.filter { $0.isBusiness != true } }
         if cleanOnly { l = l.filter(Self.isClean) } else { l = l.filter { $0.match >= .description } }
         switch sort {
         case .relevance: break
@@ -369,6 +375,37 @@ final class MarketModel: ObservableObject {
     }
 
     var juzaUsed: [JuzaUsed] { hidden.contains(.juza) ? [] : (sheet?.used ?? []) }
+
+    /// JuzaPhoto market ads as listings, so they sit in the same grid as the others.
+    private var juzaListings: [Listing] {
+        let name = sheet?.name ?? juza?.name ?? active ?? ""
+        return juzaUsed.map { u in
+            Listing(id: "juza:" + u.url.absoluteString, site: .juza, title: name, price: Money(amount: u.price),
+                    url: u.url, imageURLs: u.image.map { [$0] } ?? [], location: u.seller, isBusiness: false)
+        }
+    }
+
+    /// Shop offers (MPB, RCE) as listings marked "Negozio". A lens for another mount is not clean.
+    private var shopListings: [Listing] {
+        // Shops answer the search words ("nikon 50 1.8"), which also fit other models (an AF
+        // Nikkor 50mm f/1.8): with a product chosen, only offers named for it count as clean.
+        let plan = (sheet?.name ?? juza?.name).map { QueryPlan($0) }
+        return visibleShops.map { o in
+            var parts: [String] = []
+            if o.isModel, let n = o.count { parts.append(n == 1 ? "1 disponibile" : "\(n) disponibili") }
+            if let c = o.condition { parts.append(c) }
+            if let st = o.store { parts.append(st) }
+            var l = Listing(id: o.id, site: o.site, title: o.name, price: o.minPrice.map { Money(amount: $0) },
+                            url: o.url, imageURLs: o.image.map { [$0] } ?? [],
+                            condition: parts.isEmpty ? nil : parts.joined(separator: " · "), isBusiness: true)
+            if !fitsMount(o) { l.match = .description }
+            if let plan {
+                let name = o.name.range(of: " - ", options: .backwards).map { String(o.name[..<$0.lowerBound]) } ?? o.name
+                if (plan.match(title: name, description: nil) ?? .weak) < .variant { l.match = .description }
+            }
+            return l
+        }
+    }
 
     /// The brand of the main body's mount ("Sony" for "Sony E"): lens offers for another mount
     /// ("Attacco Nikon Z") go after, and stay out of the price range.

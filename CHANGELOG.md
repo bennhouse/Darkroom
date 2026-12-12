@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Dark icon, as a professional tool: amber body, light aperture.
+- Home: "Aggiungi" is a small text button next to the "Corredo" title instead of a large tile among the lenses; lens photos zoom in a little, smoothly, under the pointer.
+- The archive starts empty: no example entries.
+- Checklists: the box no longer drops when a step is checked.
+- Search boxes (top bar, Market) stop editing on a click elsewhere or Esc, with no caret left blinking.
+- The settings button in the top bar opens the settings again.
+- Market: JuzaPhoto market ads and MPB / RCE offers sit in the one "Annunci" grid; a "Negozi" filter by the search box shows or hides shops and professional sellers. With a product chosen, shop offers for other models are left out of the clean listings.
 - Home: the three bottom columns (In evidenza, Lista desideri, Modificati di recente) line up with the 56 pt page margin like the sections above.
 - Titles in the interface's own font and in sentence case: no more small grey spaced capitals. Page blocks have a 14 pt title; side lists keep a small grey group name, as in Finder.
 - First-launch content is an example kit (Nikon Z6 III, Z 24-120mm f/4 S, Z 50mm f/1.8 S) with an archive written for it.
