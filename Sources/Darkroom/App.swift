@@ -92,6 +92,23 @@ enum DevHooks {
                 }
             }
         }
+        // DARKROOM_SCROLL=<points>: scrolls the largest scroll view down, to capture what is below the fold.
+        if let y = env["DARKROOM_SCROLL"].flatMap(Double.init) {
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(4))
+                @MainActor func all(_ v: NSView) -> [NSScrollView] {
+                    var found = v.subviews.flatMap(all)
+                    if let s = v as? NSScrollView { found.append(s) }
+                    return found
+                }
+                guard let root = NSApp.windows.first(where: { $0.isVisible })?.contentView,
+                      let sv = all(root).max(by: { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }),
+                      let doc = sv.documentView else { return }
+                let room = max(0, doc.frame.height - sv.contentView.bounds.height)
+                sv.contentView.scroll(to: NSPoint(x: 0, y: doc.isFlipped ? min(y, room) : max(0, room - y)))
+                sv.reflectScrolledClipView(sv.contentView)
+            }
+        }
         if env["DARKROOM_SETTINGS"] == "1" {
             Task { @MainActor in
                 try? await Task.sleep(for: .seconds(1))

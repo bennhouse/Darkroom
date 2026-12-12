@@ -262,7 +262,8 @@ struct HomeView: View {
             GroupLabel(text: title).padding(.horizontal, 12).padding(.bottom, 8)
             content()
         }
-        .padding(.horizontal, 32)
+        // 44 + the rows' own 12 lands the text on the page's 56 pt margin, like the sections above.
+        .padding(.horizontal, 44)
         .padding(.vertical, 26)
         .frame(maxWidth: .infinity, alignment: .topLeading)
     }

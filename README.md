@@ -31,7 +31,7 @@ Impostazioni → incolla App ID e Cert ID di produzione (developer.ebay.com → 
 
 ## Sviluppo
 
-`DARKROOM_SNAPSHOT=<cartella>` scrive un PNG della finestra ogni secondo; con `DARKROOM_DATA`, `DARKROOM_SECTION`, `DARKROOM_SEARCH`, `DARKROOM_ENTRY`, `DARKROOM_GEAR`, `DARKROOM_ADD` per aprire uno stato preciso.
+`DARKROOM_SNAPSHOT=<cartella>` scrive un PNG della finestra ogni secondo; con `DARKROOM_DATA`, `DARKROOM_SECTION`, `DARKROOM_SEARCH`, `DARKROOM_ENTRY`, `DARKROOM_GEAR`, `DARKROOM_ADD` per aprire uno stato preciso. `DARKROOM_SCROLL=<punti>` fa scorrere la pagina.
 
 ## Licenza
 
