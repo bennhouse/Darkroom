@@ -55,6 +55,8 @@ struct CompletingField: NSViewRepresentable {
         var onFocus: (() -> Void)?
         override func becomeFirstResponder() -> Bool {
             let ok = super.becomeFirstResponder()
+            // Studio Matte: a white caret, not the system accent.
+            (currentEditor() as? NSTextView)?.insertionPointColor = NSColor(white: 0.94, alpha: 1)
             if ok { onFocus?() }
             return ok
         }

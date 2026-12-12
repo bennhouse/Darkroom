@@ -103,6 +103,52 @@ public struct JuzaUsed: Codable, Hashable, Sendable {
     public var image: URL?
 }
 
+/// The catalogue with every name normalized once. Ranking ~3500 products is then string compares
+/// only (normalizing them each time, two regexes per name, took ~33 ms: too slow per keystroke).
+public struct CatalogIndex: Sendable {
+    struct Item: Sendable {
+        let product: JuzaProduct
+        let name: String
+        let words: Set<String>
+        let compact: String
+        let nameOnly: String
+    }
+    let items: [Item]
+
+    public init(_ list: [JuzaProduct]) {
+        items = list.map { p in
+            let name = JuzaClient.normalize(p.brand + " " + p.name)
+            return Item(product: p, name: name, words: Set(name.split(separator: " ").map(String.init)),
+                        compact: name.replacingOccurrences(of: " ", with: ""), nameOnly: JuzaClient.normalize(p.name))
+        }
+    }
+
+    public var isEmpty: Bool { items.isEmpty }
+
+    /// Every query word must be in the name (a whole word scores more than a part of one).
+    public func rank(_ query: String, kind: GearKind? = nil, limit: Int = 30) -> [JuzaProduct] {
+        let q = JuzaClient.normalize(query)
+        let words = q.split(separator: " ").map(String.init)
+        guard !words.isEmpty else { return [] }
+        var scored: [(JuzaProduct, Int)] = []
+        for it in items where kind == nil || it.product.kind == kind {
+            var score = 0
+            var all = true
+            for w in words {
+                if it.words.contains(w) { score += 3 }
+                else if it.compact.contains(w) { score += 1 }
+                else { all = false; break }
+            }
+            guard all else { continue }
+            if it.nameOnly == q || it.name == q { score += 10 }
+            if !it.product.discontinued { score += 1 }
+            score += min(3, (it.product.opinions ?? 0) / 20)
+            scored.append((it.product, score * 1000 - it.name.count))
+        }
+        return scored.sorted { $0.1 > $1.1 }.prefix(limit).map(\.0)
+    }
+}
+
 /// A product page: everything Darkroom shows about one model.
 public struct JuzaSheet: Codable, Hashable, Sendable {
     public var slug: String
@@ -467,28 +513,7 @@ public actor JuzaClient {
     }
 
     public static func rank(_ list: [JuzaProduct], query: String, kind: GearKind? = nil, limit: Int = 30) -> [JuzaProduct] {
-        let q = normalize(query)
-        let words = q.split(separator: " ").map(String.init)
-        guard !words.isEmpty else { return [] }
-        var scored: [(JuzaProduct, Int)] = []
-        for p in list where kind == nil || p.kind == kind {
-            let name = normalize(p.brand + " " + p.name)
-            let compact = name.replacingOccurrences(of: " ", with: "")
-            var score = 0
-            var all = true
-            for w in words {
-                if name.split(separator: " ").contains(Substring(w)) { score += 3 }
-                else if compact.contains(w) { score += 1 }
-                else { all = false; break }
-            }
-            guard all else { continue }
-            let nameOnly = normalize(p.name)
-            if nameOnly == q || name == q { score += 10 }
-            if !p.discontinued { score += 1 }
-            score += min(3, (p.opinions ?? 0) / 20)
-            scored.append((p, score * 1000 - name.count))
-        }
-        return scored.sorted { $0.1 > $1.1 }.prefix(limit).map(\.0)
+        CatalogIndex(list).rank(query, kind: kind, limit: limit)
     }
 
     public static func normalize(_ s: String) -> String {

@@ -111,7 +111,14 @@ enum DevHooks {
         if let t = env["DARKROOM_TYPE"] {
             // Types into the market's search box without running it (completion and list).
             AppModel.shared.section = .market
-            Task { try? await Task.sleep(for: .seconds(2)); MarketModel.shared.focusSearch = true; MarketModel.shared.query = t }
+            Task {
+                try? await Task.sleep(for: .seconds(2))
+                // Launched from a script the app is in the background: no key window, no focus.
+                NSApp.activate(ignoringOtherApps: true)
+                MarketModel.shared.focusSearch = true
+                try? await Task.sleep(for: .milliseconds(300))
+                MarketModel.shared.query = t
+            }
         }
         if env["DARKROOM_ADD"] == "1" { AppModel.shared.showAddGear = true }
         if let i = env["DARKROOM_ENTRY"].flatMap(Int.init), AppModel.shared.library.entries.indices.contains(i) {

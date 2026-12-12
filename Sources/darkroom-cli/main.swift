@@ -75,6 +75,18 @@ func selftest(_ dir: String) {
 @MainActor
 func runMain() async {
     switch args.first {
+    case "rank-bench":
+        // Times the catalogue ranking the market's completion runs on every keystroke.
+        let cat = await JuzaClient.shared.cachedCatalog()
+        let t0 = Date()
+        let index = CatalogIndex(cat)
+        print(String(format: "index built in %.1f ms", Date().timeIntervalSince(t0) * 1000))
+        for q in ["s", "si", "sig", "sigm", "sigma 2", "sigma 24-70", "nikon z 50"] {
+            let t = Date()
+            let r = index.rank(q, limit: 60)
+            print(String(format: "%-14@ %5.1f ms  %d", q as NSString, Date().timeIntervalSince(t) * 1000, r.count))
+        }
+        print("catalogue:", cat.count)
     case "juza-mount":
         let set = (try? await JuzaClient.shared.lenses(brand: args[1], mount: args[2])) ?? []
         print(set.count, set.sorted().prefix(40).joined(separator: " "))

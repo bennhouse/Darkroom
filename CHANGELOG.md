@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Market completion without lag: the catalogue is normalized once (a ranking now takes ~3 ms instead of ~33) and the suggestions are worked out once per keystroke instead of several times per redraw. White caret in the search box.
 - Dark icon, as a professional tool: amber body, light aperture.
 - Home: "Aggiungi" is a small text button next to the "Corredo" title instead of a large tile among the lenses; lens photos zoom in a little, smoothly, under the pointer.
 - The archive starts empty: no example entries.

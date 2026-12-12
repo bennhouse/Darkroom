@@ -38,7 +38,9 @@ final class AppModel: ObservableObject {
     @Published var showAddGear = false
 
     /// Catalogue download (first use, then once a month).
-    @Published var catalog: [JuzaProduct] = []
+    @Published var catalog: [JuzaProduct] = [] { didSet { catalogIndex = CatalogIndex(catalog) } }
+    /// The catalogue normalized once, for the completion's per-keystroke ranking.
+    private(set) var catalogIndex = CatalogIndex([])
     @Published var catalogProgress: (Int, Int)?
     @Published var catalogError: String?
 
@@ -171,7 +173,7 @@ final class AppModel: ObservableObject {
     }
 
     func searchCatalog(_ q: String, kind: GearKind?) -> [JuzaProduct] {
-        JuzaClient.rank(catalog, query: q, kind: kind, limit: 60)
+        catalogIndex.rank(q, kind: kind, limit: 60)
     }
 
     // MARK: Archive

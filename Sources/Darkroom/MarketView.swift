@@ -53,11 +53,15 @@ struct SearchHeader: View {
     private var typed: String { market.query.trimmingCharacters(in: .whitespaces) }
 
     /// Catalogue products for the text, lenses for other mounts left out (when that is known).
-    private var suggestions: [JuzaProduct] {
-        guard typed.count >= 2, typed != market.active else { return [] }
+    /// Kept in state and worked out once per change: the body reads it several times per frame.
+    @State private var suggestions: [JuzaProduct] = []
+
+    private func refreshSuggestions() {
+        guard typed.count >= 2, typed != market.active else { if !suggestions.isEmpty { suggestions = [] }; return }
         let found = model.searchCatalog(typed, kind: nil)
         let fitting = market.pickMountOnly ? found.filter { market.fitsBody($0) != false } : found
-        return Array(fitting.prefix(7))
+        let next = Array(fitting.prefix(7))
+        if next != suggestions { suggestions = next }
     }
 
     /// The first suggestion whose name starts with what is typed: shown in grey, taken with Tab or →.
@@ -108,11 +112,16 @@ struct SearchHeader: View {
             if on { focused = true; market.focusSearch = false }
         }
         .onChange(of: market.query) { _, q in
+            refreshSuggestions()
             suggestionsOn = focused
             highlight = nil
             if let a = accepted, q != a.name { accepted = nil }
             market.prefetchMounts(for: suggestions)
         }
+        .onChange(of: market.mountLenses) { _, _ in refreshSuggestions() }
+        .onChange(of: market.active) { _, _ in refreshSuggestions() }
+        .onChange(of: market.pickMountOnly) { _, _ in refreshSuggestions() }
+        .onChange(of: model.catalog.count) { _, _ in refreshSuggestions() }
         .onChange(of: focused) { _, f in if !f { Task { try? await Task.sleep(for: .milliseconds(150)); suggestionsOn = false } } }
     }
 
