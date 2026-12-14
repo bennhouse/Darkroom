@@ -141,15 +141,14 @@ struct HomeView: View {
 
     private var lenses: some View {
         VStack(alignment: .leading, spacing: 18) {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
+            // Spacing 2: the text button carries 8 pt of padding of its own.
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
                 GroupLabel(text: "Corredo")
-                // A small text button by the title, not a tile among the lenses.
+                // A small text button by the title, not a tile among the lenses. One Text (symbol
+                // inline), so its baseline is the word's and sits on the title's baseline.
                 Button { model.section = .gear; model.showAddGear = true } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: "plus").font(.system(size: 10, weight: .semibold))
-                        Text("Aggiungi")
-                    }
-                    .font(.system(size: TypeScale.small, weight: .medium))
+                    Text("\(Image(systemName: "plus"))  Aggiungi")
+                        .font(.system(size: TypeScale.small, weight: .medium))
                 }
                 .buttonStyle(.textual)
                 .help("Aggiungi un obiettivo o un corpo (⇧⌘N)")

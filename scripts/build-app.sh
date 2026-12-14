@@ -4,7 +4,7 @@
 #   scripts/build-app.sh               build, sign, install
 #   NO_INSTALL=1 scripts/build-app.sh  only build/Darkroom.app
 #
-# Icon (dark, pro tool): ICON_BRI=0.25 Selfmade Utilities/IconKit/Reeder/make-icon-dark.swift camera.aperture 38 out.png 0.53 -> make-icns.sh.
+# Icon (dark, neutral charcoal): ICON_SAT=0.02 ICON_BRI=0.16 Selfmade Utilities/IconKit/Reeder/make-icon-dark.swift camera.aperture 220 out.png 0.53 -> make-icns.sh.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

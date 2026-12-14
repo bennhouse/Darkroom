@@ -35,6 +35,8 @@ struct DarkroomApp: App {
                 Divider()
                 Button("Cerca nel mercato") { model.section = .market; MarketModel.shared.focusSearch = true }
                     .keyboardShortcut("f", modifiers: [.command, .shift])
+                Button("Inizio del mercato") { model.section = .market; MarketModel.shared.close() }
+                    .keyboardShortcut("[", modifiers: .command)
             }
             CommandGroup(replacing: .help) {}
         }

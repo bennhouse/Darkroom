@@ -138,6 +138,9 @@ final class MarketModel: ObservableObject {
     /// Whether a lens is made for the body's mount: nil when unknown (no filter, or still loading).
     func fitsBody(_ p: JuzaProduct) -> Bool? {
         guard p.kind == .lens, bodyMount.flatMap(JuzaClient.mountKey) != nil, let set = mountLenses[p.brand] else { return nil }
+        // A brand with no lens for the body's mount (Nikon, Canon for a Sony body): the search
+        // names it on purpose, e.g. for a friend's camera, so its lenses are not hidden.
+        if set.isEmpty { return nil }
         return set.contains(p.slug)
     }
 
@@ -145,7 +148,8 @@ final class MarketModel: ObservableObject {
     var pickVisible: [JuzaProduct] {
         guard let pick else { return [] }
         guard pickMountOnly else { return pick }
-        return pick.filter { fitsBody($0) != false }
+        let fitting = pick.filter { fitsBody($0) != false }
+        return fitting.isEmpty ? pick : fitting
     }
 
     /// Fetches which lenses of the listed brands fit the body (cached; one page per brand).
@@ -238,6 +242,25 @@ final class MarketModel: ObservableObject {
         sheet = nil
         status[.juza] = .running(0)
         Task { await loadJuza(p.slug) }
+    }
+
+    /// Back to the start page (recent searches, wish list): the search stops and its results go.
+    func close() {
+        task?.cancel()
+        running = false
+        active = nil
+        pick = nil
+        query = ""
+        juza = nil
+        candidates = []
+        sheet = nil
+        shops = []
+        listings = []
+        stats = PriceStats()
+        status = [:]
+        capped = []
+        counts = [:]
+        focusSearch = true
     }
 
     func cancel() {

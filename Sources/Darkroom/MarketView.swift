@@ -59,7 +59,8 @@ struct SearchHeader: View {
     private func refreshSuggestions() {
         guard typed.count >= 2, typed != market.active else { if !suggestions.isEmpty { suggestions = [] }; return }
         let found = model.searchCatalog(typed, kind: nil)
-        let fitting = market.pickMountOnly ? found.filter { market.fitsBody($0) != false } : found
+        var fitting = market.pickMountOnly ? found.filter { market.fitsBody($0) != false } : found
+        if fitting.isEmpty { fitting = found }
         let next = Array(fitting.prefix(7))
         if next != suggestions { suggestions = next }
     }
@@ -73,10 +74,23 @@ struct SearchHeader: View {
 
     var body: some View {
         HStack(spacing: 14) {
+            // Always in the layout, so the field never moves: it only fades in when there is
+            // somewhere to go back from.
+            IconButton(symbol: "chevron.left", size: 30, symbolSize: 13, label: "Torna all'inizio del Mercato (⌘[)") {
+                market.close()
+            }
+            .opacity(market.active != nil ? 1 : 0)
+            .allowsHitTesting(market.active != nil)
+            .accessibilityHidden(market.active == nil)
+            .animation(Motion.reduceMotion ? nil : .easeOut(duration: 0.22), value: market.active != nil)
             HStack(spacing: 10) {
-                if market.running { Spinner(size: 14) } else {
-                    Image(systemName: "magnifyingglass").font(.system(size: 15, weight: .medium)).foregroundStyle(Color.quiet)
+                // One fixed slot for the glass and the spinner: the text after it does not shift.
+                ZStack {
+                    if market.running { Spinner(size: 14) } else {
+                        Image(systemName: "magnifyingglass").font(.system(size: 15, weight: .medium)).foregroundStyle(Color.quiet)
+                    }
                 }
+                .frame(width: 18, height: 18)
                 CompletingField(
                     text: $market.query, focused: $focused,
                     placeholder: "Cerca un corpo o un obiettivo: Sony FE 85 1.8, Sigma 24-70 DG DN, Tamron…",
@@ -159,7 +173,7 @@ struct SearchHeader: View {
     private func submit() {
         let pickRow = highlight.flatMap { $0 < suggestions.count ? suggestions[$0] : nil }
         suggestionsOn = false
-        focused = false
+        // The field stays focused (and highlighted) after Return, ready for the next search.
         highlight = nil
         if let p = pickRow ?? accepted {
             accepted = nil
@@ -430,11 +444,23 @@ struct MarketSide: View {
                 product
                 PriceBand(newPrice: market.sheet?.price ?? market.juza?.price,
                           mpb: market.shopRange(.mpb), rce: market.shopRange(.rce),
-                          juza: juzaRange, stats: market.stats, target: wish?.target)
+                          juza: juzaRange, stats: market.stats, target: wish?.target,
+                          pending: pendingRows)
                 sources
             }
             .padding(20)
         }
+    }
+
+    /// Price rows whose source has not answered yet ("…" instead of "-").
+    private var pendingRows: Set<String> {
+        func running(_ s: Site) -> Bool { if case .running = market.status[s] { return true }; return false }
+        var p = Set<String>()
+        if running(.juza) { p.insert("Juza"); if market.sheet == nil && market.juza?.price == nil { p.insert("Nuovo") } }
+        if running(.mpb) { p.insert("MPB") }
+        if running(.rce) { p.insert("RCE Foto") }
+        if running(.subito) || running(.vinted) || running(.ebay) { p.insert("Privati") }
+        return p
     }
 
     private var juzaRange: ClosedRange<Double>? {
@@ -449,10 +475,17 @@ struct MarketSide: View {
                 ProductShot(url: JuzaClient.photoURL(p.slug, size: .large))
                     .frame(height: 150)
                     .frame(maxWidth: .infinity)
+                    // The shadow hangs ~14 pt below the photo: the name starts after it, not on it.
+                    .padding(.bottom, 16)
                 Text(market.sheet?.name ?? p.name)
                     .font(.system(size: TypeScale.title, weight: .semibold))
                     .foregroundStyle(Color.strong)
                     .fixedSize(horizontal: false, vertical: true)
+                if market.sheet == nil {
+                    // Room for the lines the sheet brings, so nothing below moves when it lands.
+                    Text(" ").font(.system(size: TypeScale.small))
+                    if p.kind == .lens { Text(" ").font(.system(size: TypeScale.small)) }
+                }
                 if let s = market.sheet {
                     Text(s.keyFacts.prefix(3).map(\.1).joined(separator: " · "))
                         .font(.system(size: TypeScale.small)).foregroundStyle(Color.soft)
@@ -475,28 +508,17 @@ struct MarketSide: View {
                         Fact(value: "\(n)", label: "opinioni", size: 15)
                     }
                 }
-                HStack(spacing: 8) {
-                    Button("JuzaPhoto") { openURL(p.pageURL) }.buttonStyle(.secondary)
-                    IconButton(symbol: wish == nil ? "star" : "star.fill", size: 28, symbolSize: 13, active: wish != nil,
-                               label: wish == nil ? "Aggiungi ai desideri" : "Togli dai desideri") {
-                        if let w = wish { model.library.wishlist.removeAll { $0.id == w.id } }
-                        else { model.addWish(market.active ?? p.name, slug: p.slug, target: nil) }
+                // One row when it fits; otherwise "Non è questo?" goes on a line of its own
+                // (in a narrow panel it squeezed the JuzaPhoto button to "JuzaP…").
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) {
+                        actions(p)
+                        Spacer(minLength: 8)
+                        otherProducts
                     }
-                    if model.library.gear.contains(where: { $0.juzaSlug == p.slug }) {
-                        Text("Già nel corredo").font(.system(size: TypeScale.small)).foregroundStyle(Color.quiet)
-                    } else {
-                        Button("Ce l'ho") { model.add(p) }.buttonStyle(.textual).help("Aggiungi all'attrezzatura")
-                    }
-                    Spacer()
-                    if market.candidates.count > 1 {
-                        Menu {
-                            ForEach(market.candidates.filter { $0.slug != p.slug }) { c in
-                                Button(c.name) { market.choose(c) }
-                            }
-                        } label: {
-                            Text("Non è questo?").font(.system(size: TypeScale.small)).foregroundStyle(Color.soft)
-                        }
-                        .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 8) { actions(p) }
+                        otherProducts
                     }
                 }
             }
@@ -506,6 +528,33 @@ struct MarketSide: View {
                 Text(model.catalog.isEmpty ? "Catalogo JuzaPhoto non ancora scaricato." : "Nessun prodotto JuzaPhoto riconosciuto.")
                     .font(.system(size: TypeScale.small)).foregroundStyle(Color.quiet)
             }
+        }
+    }
+
+    @ViewBuilder private func actions(_ p: JuzaProduct) -> some View {
+        Button("JuzaPhoto") { openURL(p.pageURL) }.buttonStyle(.secondary).fixedSize()
+        IconButton(symbol: wish == nil ? "star" : "star.fill", size: 28, symbolSize: 13, active: wish != nil,
+                   label: wish == nil ? "Aggiungi ai desideri" : "Togli dai desideri") {
+            if let w = wish { model.library.wishlist.removeAll { $0.id == w.id } }
+            else { model.addWish(market.active ?? p.name, slug: p.slug, target: nil) }
+        }
+        if model.library.gear.contains(where: { $0.juzaSlug == p.slug }) {
+            Text("Già nel corredo").font(.system(size: TypeScale.small)).foregroundStyle(Color.quiet).fixedSize()
+        } else {
+            Button("Ce l'ho") { model.add(p) }.buttonStyle(.textual).help("Aggiungi all'attrezzatura").fixedSize()
+        }
+    }
+
+    @ViewBuilder private var otherProducts: some View {
+        if market.candidates.count > 1, let p = market.juza {
+            Menu {
+                ForEach(market.candidates.filter { $0.slug != p.slug }) { c in
+                    Button(c.name) { market.choose(c) }
+                }
+            } label: {
+                Text("Non è questo?").font(.system(size: TypeScale.small)).foregroundStyle(Color.soft)
+            }
+            .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
         }
     }
 
@@ -583,6 +632,8 @@ struct PriceBand: View {
     let juza: ClosedRange<Double>?
     let stats: PriceStats
     let target: Double?
+    /// Rows still waiting for their source.
+    var pending: Set<String> = []
 
     private struct Row: Identifiable {
         let id: String
@@ -591,14 +642,19 @@ struct PriceBand: View {
         let text: String
     }
 
+    /// Always the same five rows, in the same place: a source that answers fills its row instead
+    /// of adding one, so the panel does not jump while the search runs.
     private var rows: [Row] {
+        func empty(_ id: String) -> Row { Row(id: id, range: nil, tick: nil, text: pending.contains(id) ? "…" : "-") }
         var r: [Row] = []
-        if let newPrice { r.append(Row(id: "Nuovo", range: nil, tick: newPrice, text: Fmt.euro(newPrice))) }
-        if let mpb { r.append(Row(id: "MPB", range: mpb, tick: nil, text: rangeText(mpb))) }
-        if let rce { r.append(Row(id: "RCE Foto", range: rce, tick: nil, text: rangeText(rce))) }
-        if let juza { r.append(Row(id: "Juza", range: juza, tick: nil, text: rangeText(juza))) }
+        r.append(newPrice.map { Row(id: "Nuovo", range: nil, tick: $0, text: Fmt.euro($0)) } ?? empty("Nuovo"))
+        r.append(mpb.map { Row(id: "MPB", range: $0, tick: nil, text: rangeText($0)) } ?? empty("MPB"))
+        r.append(rce.map { Row(id: "RCE Foto", range: $0, tick: nil, text: rangeText($0)) } ?? empty("RCE Foto"))
+        r.append(juza.map { Row(id: "Juza", range: $0, tick: nil, text: rangeText($0)) } ?? empty("Juza"))
         if let a = stats.p25, let b = stats.p75, stats.count >= 3 {
             r.append(Row(id: "Privati", range: a...max(a, b), tick: stats.median, text: "~" + Fmt.euro(stats.median)))
+        } else {
+            r.append(empty("Privati"))
         }
         return r
     }
@@ -620,9 +676,9 @@ struct PriceBand: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             GroupLabel(text: "Prezzo")
-            if rows.isEmpty || scale == nil {
-                Text("I prezzi arrivano man mano che le fonti rispondono.").font(.system(size: TypeScale.small)).foregroundStyle(Color.quiet)
-            } else if let scale {
+            do {
+                // Before any price: an empty track, so the rows stand where they will stay.
+                let scale = self.scale ?? 0...1
                 VStack(spacing: 9) {
                     ForEach(rows) { row in
                         HStack(spacing: 8) {
@@ -643,6 +699,9 @@ struct PriceBand: View {
                                 }
                                 .frame(height: 12)
                                 .frame(maxHeight: .infinity)
+                                // Bars glide as the scale widens. Only inside the track: the
+                                // panel's own layout is never animated.
+                                .animation(Motion.reduceMotion ? nil : .easeOut(duration: 0.3), value: scale)
                             }
                             .frame(height: 14)
                             Text(row.text).font(.system(size: TypeScale.micro)).monospacedDigit().foregroundStyle(Color.quiet)
@@ -666,6 +725,8 @@ struct PriceBand: View {
                     if stats.count > 0 { legend("annunci", "\(stats.count)") }
                     if let target { legend("obiettivo", Fmt.euro(target)) }
                 }
+                // The line keeps its height while empty.
+                .frame(height: 16, alignment: .leading)
                 .padding(.top, 4)
             }
         }
