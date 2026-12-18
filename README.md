@@ -1,5 +1,7 @@
 # Darkroom
 
+**Stato:** Beta · fa parte di [Selfmade Utilities](https://github.com/bennhouse)
+
 L'app di riferimento per la fotografia, in stile Studio Matte. macOS 15+, SwiftPM, nessuna dipendenza esterna.
 
 ![Home](docs/1-home.png)
